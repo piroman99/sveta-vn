@@ -28,13 +28,25 @@ MUSDIR = os.path.join(ROOT, 'assets', 'music')
 VN = os.path.join(ROOT, 'vn')
 IMG = os.path.join(VN, 'img')
 AUD = os.path.join(VN, 'audio')
+MEDIA = os.path.join(VN, 'media')
+TEASER = os.path.join(ROOT, 'out', 'sveta_teaser_v1.mp4')
 
 TITLE = 'ОБЫЧНЫЙ ДЕНЬ СВЕТЫ'
 EPISODE = 'Эпизод 1 · «Утро»'
 BYLINE = 'Москва, 1996'
 CREDITS = [
-    {'h': 'Над эпизодом работали', 'rows': ['Иван Карпухин · piroman99', 'nanobot 🐈'],
-     'notes': ['Отбор кадров и решений — Иван; кадры и движок — nanobot']},
+    {'h': 'Над эпизодом работали',
+     'rows': ['Иван Карпухин · piroman99', 'nanobot 🐈'],
+     'notes': ['Отбор кадров и решений — Иван; текст, кадры и сборка — nanobot']},
+    {'h': 'Кадры и музыка',
+     'rows': ['Иллюстрации|gpt-image-2', 'Тема|lyria-3-5'],
+     'notes': ['Кадры 16:9 по промптам из data/frames.json; тема одна на всю новеллу']},
+    {'h': 'Сделано на',
+     'rows': ['Движок|«Зарянка» · веб-новелла'],
+     'notes': ['Москва, октябрь 1996. Все персонажи вымышлены.']},
+    {'h': 'Лицензия',
+     'rows': ['MIT'],
+     'notes': ['© 2026 Иван Карпухин (Ivan S. Karpoukhin)']},
 ]
 
 
@@ -99,6 +111,22 @@ def ensure_music(key, fname):
     return 'audio/%s' % fname
 
 
+def ensure_teaser():
+    """out/sveta_teaser_v1.mp4 -> vn/media/teaser_v1.mp4. Возвращает путь для
+    content.js (D.avm) или None, если тизера ещё нет — тогда кнопки «Тизер» скрыты."""
+    if not os.path.exists(TEASER):
+        print('  тизер — нет файла out/%s, кнопки скрыты' % os.path.basename(TEASER))
+        return None
+    os.makedirs(MEDIA, exist_ok=True)
+    dst = os.path.join(MEDIA, 'teaser_v1.mp4')
+    if not os.path.exists(dst) or os.path.getmtime(TEASER) > os.path.getmtime(dst):
+        with open(TEASER, 'rb') as fi, open(dst, 'wb') as fo:
+            fo.write(fi.read())
+        print('  тизер %-24s -> %.2f МБ' % (os.path.basename(TEASER),
+                                           os.path.getsize(dst) / 1048576.0))
+    return 'media/teaser_v1.mp4'
+
+
 def ensure_frame(name, frames):
     """_frames/<name>_0.png -> vn/img/<name>.webp. Возвращает имя webp без расширения
     или None, если кадр ещё не снят (узел тогда не попадает в сборку)."""
@@ -129,6 +157,7 @@ def main():
         if rel:
             music_map[key] = rel
     music_key = list(music_map)[0] if music_map else None
+    teaser = ensure_teaser()
 
     out_nodes = []
     total = 0
@@ -160,6 +189,7 @@ def main():
         'byline': BYLINE,
         'credits': CREDITS,
         'voVer': 0,
+        'avm': teaser or '',
         'music': music_map,
         'chars': {},
         'chapters': chapters,

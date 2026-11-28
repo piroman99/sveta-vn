@@ -9,7 +9,9 @@
   3) все страницы всех узлов листаются по «далее» без ошибок, текст не пустой;
   4) фон каждой страницы реально загрузился (нет 404);
   5) оглавление строится из content.js (главы = узлы), замки на недойденном;
-  6) экран конца открывается после последней страницы, титры — ролл.
+  6) экран конца открывается после последней страницы, титры — ролл;
+  7) тизер из кинозала: кнопка видна только при D.avm, ролик играется и закрывается;
+  8) музыка: трек грузится, играет и не рвётся при листании.
 Возвращает код 1, если хоть одна проверка провалилась.
 """
 import functools
@@ -125,6 +127,42 @@ def main():
         else:
             bad('оглавление: %d глав вместо %d, %s'
                 % (n, len(data.get('chapters') or []), cnt))
+
+        # тизер: кнопка есть только при D.avm, файл играется из кинозала
+        if data.get('avm'):
+            b.navigate(base + '?titles=1&instant=1&auto=0&voice=0&music=0', wait=1.0)
+            vis = b.js('JSON.stringify([!!document.querySelector("#teaser"),'
+                       ' !document.querySelector("#teaser").hidden])')
+            shown, unhidden = json.loads(vis)
+            if shown and unhidden:
+                ok('кнопка «▶ Тизер» на заставке видна (D.avm = %s)' % data['avm'])
+            else:
+                bad('кнопка тизера скрыта при живом D.avm')
+            b.js('document.querySelector("#teaser").click()')
+            b.wait_js('!document.querySelector("#cinema").hidden '
+                      '&& document.querySelector("#avm").duration > 0', timeout=25)
+            v1 = json.loads(b.js('JSON.stringify({d:document.querySelector("#avm").duration,'
+                                 ' t:document.querySelector("#avm").currentTime,'
+                                 ' p:document.querySelector("#avm").paused})'))
+            time.sleep(1.5)
+            v2 = json.loads(b.js('JSON.stringify({t:document.querySelector("#avm").currentTime})'))
+            if 29.0 < v1['d'] < 31.0:
+                ok('тизер открылся: %.2f с, %.1f МБ'
+                   % (v1['d'], os.path.getsize(os.path.join(ROOT, 'vn', data['avm'])) / 1048576.0))
+            else:
+                bad('длительность тизера %.2f с (ждали 30)' % v1['d'])
+            if v2['t'] > v1['t']:
+                ok('тизер играет: t %.2f -> %.2f с' % (v1['t'], v2['t']))
+            else:
+                bad('тизер не идёт: %s -> %s' % (v1, v2))
+            b.js('document.querySelector("#skip").click()')
+            time.sleep(0.6)
+            if b.js('document.querySelector("#cinema").classList.contains("on")'):
+                bad('кинозал не закрылся по «пропустить»')
+            else:
+                ok('кинозал закрывается по «пропустить»')
+        else:
+            bad('D.avm пуст — тизера нет в сборке')
 
         # музыка: трек грузится, играет и не рвётся при листании
         if data.get('music'):

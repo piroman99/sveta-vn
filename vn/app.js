@@ -18,7 +18,9 @@
   const brk = $("brk");                     // акварельная перебивка между сценами
   const ovlEl = $("ovl");                    // титр-слой кадра (pg.ovl)
   const transEl = $("trans"), transLogo = $("translogo");  // долгий переход + лого
-  const AVM = "../out/avm_v3_epic.mp4";
+  // тизер: файл и его наличие задаёт content.js (D.avm). Кнопки «▶ Тизер»
+  // прячутся, пока тизера нет — никаких чужих роликов и битых ссылок.
+  const AVM = D.avm || "";
 
   const qp = new URLSearchParams(location.search);
   const OVL_OFF = qp.get("ovl") === "0";     // ?ovl=0 — кадр без титр-слоя (для пиксельных проверок)
@@ -249,6 +251,7 @@
   // запуск сразу с выбранной страницы (значок и посвящение — только через «Начать»)
   function beginAt(i) {
     started = true; starting = false; pendingGo = null;
+    plWarmAll();                       // весь эпизод догружаем в фоне
     const btn = $("start");
     if (btn) { btn.textContent = "Начать"; btn.title = ""; }
     hideScreens();
@@ -408,6 +411,8 @@
   let plQ = [], plActive = 0, plDone = 0, plTotal = 0, plSeq = 0;
 
   function plStat() {
+    if (started) return;          // полоска живёт только на заставке: после старта
+                                  // фоновая догрузка не должна её оживлять
     const el = $("pl"), bar = $("plbar"), txt = $("pltext");
     const pct = plTotal ? Math.round(plDone * 100 / plTotal) : 100;
     if (bar) bar.style.width = pct + "%";
@@ -483,6 +488,19 @@
       bytes -= (plBytes.get(u) || 0);
       plDrop(u);
     }
+  }
+
+  // фоновая догрузка ВСЕХ кадров эпизода — после входа в историю.
+  // Замер: 18 картинок / 3.5 МБ на всю новеллу; держать их декодированными
+  // нельзя (plTrim выкинет за PL_CAP), но в HTTP-кеше они остаются — листание
+  // перестаёт мигать. Приоритет 5: очередь видимого окна всегда впереди.
+  let plAllAt = 0;
+  function plWarmAll() {
+    if (PRELOAD_OFF || plAllAt) return;
+    plAllAt = setTimeout(function () {
+      for (let i = 0; i < SCENES.length; i++) plPage(i, 5);
+      plAllAt = -1;
+    }, 1500);
   }
 
   function plPump() {
@@ -1457,6 +1475,11 @@
   // ---------- ввод ----------
   $("start").onclick = (e) => { e.stopPropagation(); start(); };
   $("teaser").onclick = (e) => { e.stopPropagation(); playCinema(AVM); };
+  // кнопки тизера показываются только когда файл реально есть (D.avm)
+  ["teaser", "e-teaser"].forEach(function (id) {
+    const b = $(id); if (!b) return;
+    if (AVM) { b.hidden = false; } else { b.onclick = null; b.hidden = true; }
+  });
   if ($("toc-open")) $("toc-open").onclick = (e) => { e.stopPropagation(); tocOpen(); };
   if ($("t-toc")) $("t-toc").onclick = (e) => {   // книжка в тулбаре — из середины игры
     e.stopPropagation();
