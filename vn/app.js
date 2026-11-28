@@ -1686,7 +1686,8 @@
   // ---------- init ----------
   if (INSTANT) stage.classList.add("nofx");
   $("tt").textContent = D.title;
-  $("tep").textContent = D.episode;
+  $("tep").textContent = D.episode || "";
+  $("tep").hidden = !D.episode;          // нет подзаголовка — нет и пустой строки
   $("byline").textContent = D.byline;
   $("e-byline").textContent = D.byline;
   // голос дочитал страницу → не ждём полный расчётный таймер

@@ -76,6 +76,13 @@ def main():
             ok('заставка: «%s»' % ttl)
         else:
             bad('на заставке пустой заголовок')
+        ep = b.js('JSON.stringify({txt:(document.querySelector("#tep")||{}).textContent||"",'
+                  ' hidden:!!(document.querySelector("#tep")||{}).hidden})')
+        ep = json.loads(ep)
+        if not ep['txt'].strip() and ep['hidden']:
+            ok('подзаголовка эпизода на заставке нет')
+        else:
+            bad('на заставке остался подзаголовок эпизода: %s' % ep)
 
         # «Начать» -> первая страница
         b.js('document.querySelector("#start").click()')
