@@ -78,6 +78,10 @@ def main():
         run(['git', 'push', 'origin', 'HEAD:main'],
             env={'GIT_SSH_COMMAND': git_ssh()})
 
+    elif cmd == 'lsremote':
+        run(['git', 'ls-remote', '--heads', 'origin'],
+            env={'GIT_SSH_COMMAND': git_ssh()})
+
     else:
         sys.exit('неизвестная команда %r' % cmd)
 
