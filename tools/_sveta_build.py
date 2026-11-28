@@ -40,13 +40,15 @@ def parse_script(path):
     nodes = []
     cur = None
     buf = []
+    state = {'bg': None}
 
     def flush():
         nonlocal buf
         text = '\n'.join(buf).strip()
         if cur is not None and text:
-            cur['pages'].append(text)
+            cur['pages'].append({'tx': text, 'bg': state['bg']})
         buf = []
+        state['bg'] = None
 
     with open(path, encoding='utf-8') as fh:
         for raw in fh:
@@ -60,6 +62,10 @@ def parse_script(path):
                         sys.exit('битая строка узла: %r' % line)
                     cur = {'id': parts[0], 'label': parts[1], 'bg': parts[2], 'pages': []}
                     nodes.append(cur)
+                continue
+            if line.strip().startswith('@bg '):
+                flush()
+                state['bg'] = line.strip()[4:].strip()
                 continue
             if not line.strip():
                 flush()
@@ -103,8 +109,14 @@ def main():
             skipped.append(nd)
             continue
         pages = []
-        for text in nd['pages']:
-            pages.append({'tx': text})
+        for page in nd['pages']:
+            out = {'tx': page['tx']}
+            if page['bg']:
+                pbg = ensure_frame(page['bg'], frames)
+                if pbg is None:
+                    sys.exit('кадр страницы %s не снят' % page['bg'])
+                out['bg'] = 'img/%s.webp' % pbg
+            pages.append(out)
         total += len(pages)
         out_nodes.append({'id': nd['id'], 't': 'scene', 'label': nd['label'],
                           'bg': 'img/%s.webp' % bg, 'pages': pages})
