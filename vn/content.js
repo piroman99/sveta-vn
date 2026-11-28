@@ -16,7 +16,9 @@ window.VN = {
   }
  ],
  "voVer": 0,
- "music": {},
+ "music": {
+  "main": "audio/sveta_main.mp3"
+ },
  "chars": {},
  "chapters": [
   {
@@ -115,6 +117,7 @@ window.VN = {
    "id": "utro",
    "t": "scene",
    "label": "Утро",
+   "music": "main",
    "bg": "img/f01_room_morning.webp",
    "pages": [
     {
@@ -144,6 +147,7 @@ window.VN = {
    "id": "kuhnya",
    "t": "scene",
    "label": "Кухня",
+   "music": "main",
    "bg": "img/f02_kitchen_breakfast.webp",
    "pages": [
     {
@@ -170,6 +174,7 @@ window.VN = {
    "id": "doroga",
    "t": "scene",
    "label": "Дорога",
+   "music": "main",
    "bg": "img/f03a_tram_salon_anime2.webp",
    "pages": [
     {
@@ -199,6 +204,7 @@ window.VN = {
    "id": "lekciya",
    "t": "scene",
    "label": "Аудитория",
+   "music": "main",
    "bg": "img/f03_lecture.webp",
    "pages": [
     {
@@ -225,6 +231,7 @@ window.VN = {
    "id": "koridor",
    "t": "scene",
    "label": "Коридор",
+   "music": "main",
    "bg": "img/f04_corridor.webp",
    "pages": [
     {
@@ -251,6 +258,7 @@ window.VN = {
    "id": "vecher",
    "t": "scene",
    "label": "Вечер",
+   "music": "main",
    "bg": "img/f05_evening_stop.webp",
    "pages": [
     {
@@ -274,6 +282,7 @@ window.VN = {
    "id": "klub",
    "t": "scene",
    "label": "Клуб",
+   "music": "main",
    "bg": "img/f06_club_door.webp",
    "pages": [
     {
@@ -322,6 +331,7 @@ window.VN = {
    "id": "mashina",
    "t": "scene",
    "label": "Машина",
+   "music": "main",
    "bg": "img/f06_car_night.webp",
    "pages": [
     {
@@ -348,6 +358,7 @@ window.VN = {
    "id": "kvartira",
    "t": "scene",
    "label": "Квартира",
+   "music": "main",
    "bg": "img/f06_flat_door.webp",
    "pages": [
     {
@@ -389,6 +400,7 @@ window.VN = {
    "id": "dom",
    "t": "scene",
    "label": "Дом",
+   "music": "main",
    "bg": "img/f07_home_hall.webp",
    "pages": [
     {

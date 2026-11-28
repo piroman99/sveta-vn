@@ -24,8 +24,10 @@ ROOT = os.path.dirname(HERE)                      # novella/sveta
 SCRIPT = os.path.join(ROOT, 'assets', 'script.txt')
 FRAMES = os.path.join(ROOT, 'data', 'frames.json')
 SRC = os.path.join(ROOT, '_frames')
+MUSDIR = os.path.join(ROOT, 'assets', 'music')
 VN = os.path.join(ROOT, 'vn')
 IMG = os.path.join(VN, 'img')
+AUD = os.path.join(VN, 'audio')
 
 TITLE = 'ОБЫЧНЫЙ ДЕНЬ СВЕТЫ'
 EPISODE = 'Эпизод 1 · «Утро»'
@@ -40,6 +42,7 @@ def parse_script(path):
     nodes = []
     cur = None
     buf = []
+    music = []          # [(ключ, файл)] из строк "# music: ключ | файл.mp3"
     state = {'bg': None}
 
     def flush():
@@ -62,6 +65,11 @@ def parse_script(path):
                         sys.exit('битая строка узла: %r' % line)
                     cur = {'id': parts[0], 'label': parts[1], 'bg': parts[2], 'pages': []}
                     nodes.append(cur)
+                elif body.startswith('music:'):
+                    parts = [p.strip() for p in body[len('music:'):].split('|')]
+                    if len(parts) != 2:
+                        sys.exit('битая строка музыки: %r' % line)
+                    music.append((parts[0], parts[1]))
                 continue
             if line.strip().startswith('@bg '):
                 flush()
@@ -72,7 +80,23 @@ def parse_script(path):
                 continue
             buf.append(line)
     flush()
-    return nodes
+    return nodes, music
+
+
+def ensure_music(key, fname):
+    """assets/music/<fname> -> vn/audio/<fname>. Возвращает путь для content.js
+    или None, если файла нет (тогда музыка просто не включается)."""
+    src = os.path.join(MUSDIR, fname)
+    if not os.path.exists(src):
+        print('  музыка %-20s нет файла assets/music/%s — пропускаю' % (key, fname))
+        return None
+    os.makedirs(AUD, exist_ok=True)
+    dst = os.path.join(AUD, fname)
+    if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+        with open(src, 'rb') as fi, open(dst, 'wb') as fo:
+            fo.write(fi.read())
+        print('  музыка %-20s %s -> %.2f МБ' % (key, fname, os.path.getsize(dst) / 1048576.0))
+    return 'audio/%s' % fname
 
 
 def ensure_frame(name, frames):
@@ -94,10 +118,17 @@ def ensure_frame(name, frames):
 
 def main():
     os.makedirs(IMG, exist_ok=True)
-    nodes = parse_script(SCRIPT)
+    nodes, music = parse_script(SCRIPT)
     if not nodes:
         sys.exit('в script.txt нет ни одного узла')
     frames = json.load(open(FRAMES, encoding='utf-8'))
+
+    music_map = {}
+    for key, fname in music:
+        rel = ensure_music(key, fname)
+        if rel:
+            music_map[key] = rel
+    music_key = list(music_map)[0] if music_map else None
 
     out_nodes = []
     total = 0
@@ -119,6 +150,7 @@ def main():
             pages.append(out)
         total += len(pages)
         out_nodes.append({'id': nd['id'], 't': 'scene', 'label': nd['label'],
+                          'music': music_key,
                           'bg': 'img/%s.webp' % bg, 'pages': pages})
         chapters.append({'t': nd['label'], 'items': [[nd['id'], '']]})
 
@@ -128,7 +160,7 @@ def main():
         'byline': BYLINE,
         'credits': CREDITS,
         'voVer': 0,
-        'music': {},
+        'music': music_map,
         'chars': {},
         'chapters': chapters,
         'nodes': out_nodes,
@@ -140,6 +172,8 @@ def main():
         fh.write(body)
         fh.write(';\n')
     print('content.js -> %d узлов / %d страниц' % (len(out_nodes), total))
+    if music_map:
+        print('  музыка: %s (%s)' % (music_key, ', '.join(music_map.values())))
     for nd in out_nodes:
         print('  %-10s %-12s %2d стр.  %s' % (nd['id'], nd['label'], len(nd['pages']), nd['bg']))
     if skipped:

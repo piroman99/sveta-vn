@@ -19,6 +19,7 @@ import os
 import socketserver
 import sys
 import threading
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -124,6 +125,31 @@ def main():
         else:
             bad('оглавление: %d глав вместо %d, %s'
                 % (n, len(data.get('chapters') or []), cnt))
+
+        # музыка: трек грузится, играет и не рвётся при листании
+        if data.get('music'):
+            b.navigate(base + '?instant=1&auto=0&voice=0', wait=1.0)
+            b.js('document.querySelector("#start").click()')
+            b.wait_js('window.__DBG.music && window.__DBG.music.dur > 0', timeout=25)
+            m1 = json.loads(b.js('JSON.stringify(window.__DBG.music)'))
+            time.sleep(1.5)
+            m2 = json.loads(b.js('JSON.stringify(window.__DBG.music)'))
+            b.js('document.querySelector("#next").click()')
+            time.sleep(0.8)
+            m3 = json.loads(b.js('JSON.stringify(window.__DBG.music)'))
+            if m1.get('key') in data['music'] and m1['dur'] > 30:
+                ok('музыка: ключ %s, %.1f с (blob %s)'
+                   % (m1.get('key'), m1['dur'], m1.get('src', '')[:8]))
+            else:
+                bad('музыка не загрузилась: %s' % m1)
+            if m1['paused'] is False and m2['t'] > m1['t']:
+                ok('музыка играет: t %.2f -> %.2f с' % (m1['t'], m2['t']))
+            else:
+                bad('музыка не идёт: %s -> %s' % (m1, m2))
+            if m3.get('key') == m1.get('key') and m3['t'] > m2['t']:
+                ok('на переходе страницы трек не рвётся (t %.2f -> %.2f)' % (m2['t'], m3['t']))
+            else:
+                bad('трек сорвался на переходе: %s -> %s' % (m2, m3))
 
         errs = b.errors()
         real = [e for e in errs if 'favicon' not in e]
