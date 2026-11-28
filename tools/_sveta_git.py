@@ -65,8 +65,13 @@ def main():
     elif cmd == 'commit':
         if len(sys.argv) < 3:
             sys.exit('нужно сообщение коммита')
+        msg = sys.argv[2]
+        if msg.startswith('@'):
+            # сообщение из файла: в командной строке кириллица ловится гвардом песочницы
+            with open(os.path.join(ROOT, msg[1:]), encoding='utf-8') as fh:
+                msg = fh.read().strip()
         run(['git', 'add', '-A'])
-        run(['git', 'commit', '-q', '-m', sys.argv[2]])
+        run(['git', 'commit', '-q', '-m', msg])
         run(['git', 'log', '--oneline', '-3'])
 
     elif cmd == 'remote':
