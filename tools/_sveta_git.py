@@ -6,6 +6,7 @@
     python3 tools/_sveta_git.py commit "сообщение"
     python3 tools/_sveta_git.py remote <url>   # показать/заменить origin
     python3 tools/_sveta_git.py push           # push origin HEAD:main (ключ github_ed25519)
+    python3 tools/_sveta_git.py fetch          # забрать origin/main (тот же ключ)
 
 Shell `cd && git push` в песочнице падает на проверке ключа хоста, поэтому
 push идёт отсюда с явным GIT_SSH_COMMAND. Ключ и known_hosts берутся из
@@ -77,6 +78,12 @@ def main():
     elif cmd == 'push':
         run(['git', 'push', 'origin', 'HEAD:main'],
             env={'GIT_SSH_COMMAND': git_ssh()})
+
+    elif cmd == 'fetch':
+        run(['git', 'fetch', 'origin', '+refs/heads/main:refs/remotes/origin/main'],
+            env={'GIT_SSH_COMMAND': git_ssh()})
+        run(['git', 'log', '--oneline', '-6', 'origin/main'])
+        run(['git', 'log', '--oneline', '-6', 'main'])
 
     elif cmd == 'lsremote':
         run(['git', 'ls-remote', '--heads', 'origin'],
