@@ -1,0 +1,156 @@
+{
+ "out": "novella/sveta/out/sveta_anime_v1.mp4",
+ "seconds": 154.0,
+ "shots": [
+  {
+   "frame": "f01_room_morning",
+   "from": 0.0,
+   "to": 5.0,
+   "move": "in"
+  },
+  {
+   "frame": "f01_room_morning",
+   "from": 5.0,
+   "to": 10.0,
+   "move": "crop"
+  },
+  {
+   "frame": "f02_kitchen_breakfast",
+   "from": 10.0,
+   "to": 17.0,
+   "move": "out"
+  },
+  {
+   "frame": "f02_kitchen_breakfast",
+   "from": 17.0,
+   "to": 24.0,
+   "move": "crop"
+  },
+  {
+   "frame": "f03a_tram_salon_anime2",
+   "from": 24.0,
+   "to": 31.0,
+   "move": "left"
+  },
+  {
+   "frame": "f03a_tram_salon_anime2",
+   "from": 31.0,
+   "to": 38.0,
+   "move": "crop"
+  },
+  {
+   "frame": "f03a_tram_salon_anime2",
+   "from": 38.0,
+   "to": 44.0,
+   "move": "in"
+  },
+  {
+   "frame": "f03_lecture",
+   "from": 44.0,
+   "to": 52.0,
+   "move": "in"
+  },
+  {
+   "frame": "f03_lecture",
+   "from": 52.0,
+   "to": 60.0,
+   "move": "crop"
+  },
+  {
+   "frame": "f04_corridor",
+   "from": 60.0,
+   "to": 66.0,
+   "move": "right"
+  },
+  {
+   "frame": "f04_corridor",
+   "from": 66.0,
+   "to": 72.0,
+   "move": "crop"
+  },
+  {
+   "frame": "f05_evening_stop",
+   "from": 72.0,
+   "to": 78.0,
+   "move": "in"
+  },
+  {
+   "frame": "f05_evening_stop",
+   "from": 78.0,
+   "to": 84.0,
+   "move": "crop"
+  },
+  {
+   "frame": "f06_club_door",
+   "from": 84.0,
+   "to": 90.0,
+   "move": "in"
+  },
+  {
+   "frame": "f06_club_hall",
+   "from": 90.0,
+   "to": 96.0,
+   "move": "left"
+  },
+  {
+   "frame": "f06_club_table",
+   "from": 96.0,
+   "to": 101.0,
+   "move": "in"
+  },
+  {
+   "frame": "f06_club_table",
+   "from": 101.0,
+   "to": 106.0,
+   "move": "crop"
+  },
+  {
+   "frame": "f06_car_night",
+   "from": 106.0,
+   "to": 111.0,
+   "move": "in"
+  },
+  {
+   "frame": "f06_flat_door",
+   "from": 111.0,
+   "to": 116.0,
+   "move": "hold"
+  },
+  {
+   "frame": "f06_flat_dark",
+   "from": 116.0,
+   "to": 122.0,
+   "move": "in"
+  },
+  {
+   "frame": "f06_flat_bed",
+   "from": 122.0,
+   "to": 130.0,
+   "move": "right"
+  },
+  {
+   "frame": "f06_flat_door",
+   "from": 130.0,
+   "to": 136.0,
+   "move": "crop"
+  },
+  {
+   "frame": "f07_home_hall",
+   "from": 136.0,
+   "to": 142.0,
+   "move": "in"
+  },
+  {
+   "frame": "f07_home_hall",
+   "from": 142.0,
+   "to": 150.0,
+   "move": "out"
+  },
+  {
+   "frame": "f01_room_morning",
+   "from": 150.0,
+   "to": 154.0,
+   "move": "out"
+  }
+ ]
+}
