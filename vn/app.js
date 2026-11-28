@@ -51,12 +51,14 @@
   // Остаются логотип, «Начать» и полоска загрузки; ?titles=1 возвращает надписи.
   if (qp.get("titles") !== "1") document.body.classList.add("notitles");
   // PACE = общий темп новеллы. 1.0 — как было, 0.8 = на 20% быстрее (решение Ивана 2026-10-19).
+  // Для «Светы» 0.8 оказалось слишком быстро для прозы (жалоба 2026-11-29:
+  // «слишком быстрый подстрочник») — по умолчанию 1.0, авто-пауза длиннее.
   // Можно переопределить из адреса: ?pace=0.9 — для сравнения на глаз.
   const PACE = (function () {
     const v = parseFloat(qp.get("pace"));
-    return isFinite(v) && v >= 0.3 && v <= 2 ? v : 0.8;
+    return isFinite(v) && v >= 0.3 && v <= 2 ? v : 1.0;
   })();
-  const AUTO_BASE = 450 * PACE, AUTO_PER_CHAR = 20 * PACE, AUTO_GAP = 500 * PACE;
+  const AUTO_BASE = 700 * PACE, AUTO_PER_CHAR = 38 * PACE, AUTO_GAP = 800 * PACE;
   const TYPE_MS = Math.max(6, Math.round(18 * PACE));
 
   const NODES = D.nodes;
@@ -1110,7 +1112,7 @@
     const s = SCENES[pos]; if (!s) return;
     const nd = NODES[s.n], pg = nd.pages[s.p];
     const t = playToken;
-    let delay = AUTO_BASE + Math.min(1900, pg.tx.length * AUTO_PER_CHAR);
+    let delay = AUTO_BASE + Math.min(3400, pg.tx.length * AUTO_PER_CHAR);
     if (voiceOn && curVo && !voice.paused && isFinite(voice.duration)) {
       const remain = Math.max(0, (voice.duration - voice.currentTime)) * 1000;
       delay = Math.max(delay, remain + AUTO_GAP);
@@ -1727,7 +1729,12 @@
                    get music() { return { paused: music.paused, t: music.currentTime,
                                           vol: music.volume, dur: music.duration,
                                           key: musicKey, duck: duck,
-                                          src: (music.currentSrc || "").split("/").pop() }; } };
+                                          src: (music.currentSrc || "").split("/").pop() }; },
+                   // голос — для проверки «страница озвучена, сегменты идут по очереди»
+                   get voice() { return { paused: voice.paused, t: voice.currentTime,
+                                          dur: voice.duration, q: voQ.length,
+                                          who: curVo, files: voQ.slice(),
+                                          src: (voice.currentSrc || "").split("/").pop() }; } };
   window.__TOC = { open: tocOpen, close: tocClose, jump: tocJump, reset: resetProg,
                    render: renderToc, get max() { return progMax; },
                    get shown() { return tocShown; },

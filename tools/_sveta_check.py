@@ -196,6 +196,58 @@ def main():
             else:
                 bad('трек сорвался на переходе: %s -> %s' % (m2, m3))
 
+        # озвучка: страница читается, а на странице с репликой сегменты идут по очереди
+        voiced = [n for n in data['nodes'] if any('vo' in p for p in n['pages'])]
+        if voiced:
+            b.navigate(base + '?instant=1&auto=0&music=0', wait=1.0)
+            b.js('document.querySelector("#start").click()')
+            b.wait_js('window.__DBG.voice && window.__DBG.voice.dur > 0', timeout=25)
+            v1 = json.loads(b.js('JSON.stringify(window.__DBG.voice)'))
+            time.sleep(1.5)
+            v2 = json.loads(b.js('JSON.stringify(window.__DBG.voice)'))
+            if v1.get('who', '').startswith('audio/vo/') and v1['dur'] > 1.0:
+                ok('озвучка: %s, %.2f с' % (v1['who'], v1['dur']))
+            else:
+                bad('озвучка не загрузилась: %s' % v1)
+            if v2['t'] > v1['t']:
+                ok('голос играет: t %.2f -> %.2f с' % (v1['t'], v2['t']))
+            else:
+                bad('голос не идёт: %s -> %s' % (v1, v2))
+            # страница с прямой речью: голосов несколько, движок играет их подряд.
+            # Прыгаем прямо на неё (?node=N&page=P — режим снимка): пешком по 82
+            # страницам тест ждёт голос на каждой и уходит в таймаут.
+            target = None
+            for ni, n in enumerate(data['nodes']):
+                for pi, p in enumerate(n['pages']):
+                    if isinstance(p.get('vo'), list) and len(p['vo']) >= 2:
+                        target = (ni, pi, n['id'], p['vo'])
+                        break
+                if target:
+                    break
+            if target:
+                ni, pi, nid, vo = target
+                b.navigate(base + '?node=%d&page=%d&instant=1&auto=0&music=0'
+                           % (ni, pi), wait=1.0)
+                b.wait_js('window.__DBG.voice && window.__DBG.voice.dur > 0', timeout=25)
+                s1 = json.loads(b.js('JSON.stringify(window.__DBG.voice)'))
+                # второй сегмент должен начаться сам, без клика
+                t_end = time.time() + min(30.0, s1['dur'] + 10.0)
+                s2 = s1
+                while time.time() < t_end:
+                    time.sleep(0.4)
+                    s2 = json.loads(b.js('JSON.stringify(window.__DBG.voice)'))
+                    if s2['src'] != s1['src']:
+                        break
+                if s2['src'] != s1['src'] and s2['q'] < s1['q'] and s2['t'] < 2.0:
+                    names = [u.split('/')[-1].split('?')[0] for u in s1['who'].split('|')]
+                    ok('реплика %s/%d: %d файла подряд, %s (%.1f с) -> %s'
+                       % (nid, pi, len(vo), ' -> '.join(names), s1['dur'],
+                          s2['who'].split('/')[-1].split('?')[0]))
+                else:
+                    bad('сегменты реплики не идут подряд: %s -> %s' % (s1, s2))
+            else:
+                bad('в сборке нет страницы с двумя голосами')
+
         errs = b.errors()
         real = [e for e in errs if 'favicon' not in e]
         if real:

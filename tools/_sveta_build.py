@@ -13,6 +13,7 @@
 Движок (app.js/style.css/index.html) скопирован из novella/zaryanka/vn2 и не правится.
 """
 import json
+import hashlib
 import os
 import re
 import sys
@@ -30,6 +31,10 @@ IMG = os.path.join(VN, 'img')
 AUD = os.path.join(VN, 'audio')
 MEDIA = os.path.join(VN, 'media')
 TEASER = os.path.join(ROOT, 'out', 'sveta_teaser_v1.mp4')
+VO_PLAN = os.path.join(ROOT, 'data', 'vo_plan.json')
+VO_MAN = os.path.join(ROOT, '_vo', 'manifest.json')
+VO_MP3 = os.path.join(ROOT, '_vo', 'mp3')
+VOAUD = os.path.join(AUD, 'vo')
 
 TITLE = 'ОБЫЧНЫЙ ДЕНЬ СВЕТЫ'
 EPISODE = ''            # «Эпизод 1 · «Утро»» убрано 2026-11-29: произведение закончено,
@@ -145,6 +150,60 @@ def ensure_frame(name, frames):
     return name
 
 
+def ensure_vo():
+    """data/vo_plan.json + _vo/manifest.json + _vo/mp3 -> {(узел, стр): (vo, vwho)}.
+
+    Озвучка постраничная: обычно один файл, но на странице с репликой их два-три
+    (закадр + персонаж), тогда vo/vwho — списки, движок играет их подряд.
+    Страница попадает в озвучку только если готовы ВСЕ её сегменты: половина
+    реплики хуже тишины. Возвращает (карта, voVer).
+    """
+    if not (os.path.exists(VO_PLAN) and os.path.exists(VO_MAN)):
+        return {}, 0
+    plan = json.load(open(VO_PLAN, encoding='utf-8'))
+    man = json.load(open(VO_MAN, encoding='utf-8'))
+    os.makedirs(VOAUD, exist_ok=True)
+    out = {}
+    missing = 0
+    for rec in plan['pages']:
+        vo, who, ok = [], [], True
+        for k, seg in enumerate(rec['segs']):
+            key = '%s_%02d_%d' % (rec['node'], rec['p'], k)
+            m = man.get(key)
+            if not m:
+                ok = False
+                missing += 1
+                break
+            dst = os.path.join(VOAUD, key + '.mp3')
+            src = os.path.join(VO_MP3, os.path.splitext(m['file'])[0] + '.mp3')
+            if os.path.exists(src):
+                if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+                    with open(src, 'rb') as fi, open(dst, 'wb') as fo:
+                        fo.write(fi.read())
+            elif not os.path.exists(dst):
+                # _vo/mp3 — промежуточный каталог (в git не едет); в репо живёт
+                # готовая копия vn/audio/vo, её и считаем достаточной
+                ok = False
+                missing += 1
+                break
+            vo.append('audio/vo/%s.mp3' % key)
+            who.append(seg['role'])
+        if not ok:
+            continue
+        out[(rec['node'], rec['p'])] = (vo[0] if len(vo) == 1 else vo,
+                                        who[0] if len(who) == 1 else who)
+    ver = 0
+    if out:
+        h = hashlib.md5()
+        for k in sorted(out):
+            h.update(('%s|%s' % (k, out[k][0])).encode('utf-8'))
+        ver = int(h.hexdigest()[:8], 16)
+    print('  озвучка %-20s страниц %d из %d%s'
+          % ('', len(out), len(plan['pages']),
+             ', не хватает сегментов: %d' % missing if missing else ''))
+    return out, ver
+
+
 def main():
     os.makedirs(IMG, exist_ok=True)
     nodes, music = parse_script(SCRIPT)
@@ -159,6 +218,7 @@ def main():
             music_map[key] = rel
     music_key = list(music_map)[0] if music_map else None
     teaser = ensure_teaser()
+    vo, vo_ver = ensure_vo()
 
     out_nodes = []
     total = 0
@@ -170,13 +230,16 @@ def main():
             skipped.append(nd)
             continue
         pages = []
-        for page in nd['pages']:
+        for pi, page in enumerate(nd['pages']):
             out = {'tx': page['tx']}
             if page['bg']:
                 pbg = ensure_frame(page['bg'], frames)
                 if pbg is None:
                     sys.exit('кадр страницы %s не снят' % page['bg'])
                 out['bg'] = 'img/%s.webp' % pbg
+            v = vo.get((nd['id'], pi))
+            if v:
+                out['vo'], out['vwho'] = v
             pages.append(out)
         total += len(pages)
         out_nodes.append({'id': nd['id'], 't': 'scene', 'label': nd['label'],
@@ -189,7 +252,7 @@ def main():
         'episode': EPISODE,
         'byline': BYLINE,
         'credits': CREDITS,
-        'voVer': 0,
+        'voVer': vo_ver,
         'avm': teaser or '',
         'music': music_map,
         'chars': {},
