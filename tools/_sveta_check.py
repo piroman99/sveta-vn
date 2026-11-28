@@ -117,8 +117,13 @@ def main():
         # оглавление
         b.navigate(base + '?toc=1&instant=1&auto=0', wait=1.0)
         cnt = b.js('JSON.stringify(window.__TOC.counts())')
-        n = b.js('document.querySelectorAll("#toclist .toc-item").length')
-        ok('оглавление: %d глав(ы), %s' % (n, cnt))
+        n = b.js('document.querySelectorAll("#toclist .toc-chap").length')
+        rows = b.js('document.querySelectorAll("#toclist .toc-row").length')
+        if n == len(data.get('chapters') or []):
+            ok('оглавление: %d глав(ы) / %d строк, %s' % (n, rows, cnt))
+        else:
+            bad('оглавление: %d глав вместо %d, %s'
+                % (n, len(data.get('chapters') or []), cnt))
 
         errs = b.errors()
         real = [e for e in errs if 'favicon' not in e]
