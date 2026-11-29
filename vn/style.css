@@ -398,6 +398,11 @@ body.nofx #trans, body.nofx #trans .tlogo{transition:none}
 .crname{display:block; color:#eef2f9; font-size:clamp(14px,2.4vmin,23px); line-height:1.32}
 .crnote{margin:1em 0 0; color:#6d7689; font-style:italic; font-size:clamp(10px,1.5vmin,13px)}
 .crfin{margin-top:2em}
+.crqr{margin:2.6em 0 0}
+.crqr img{width:clamp(96px,15vmin,150px); height:auto; display:block; margin:0 auto;
+  background:#fff; padding:7px; border-radius:4px; image-rendering:pixelated}
+.crqr-note{margin:.9em 0 0; color:#8b94a8; font-style:italic;
+  font-size:clamp(9px,1.4vmin,12px); letter-spacing:.02em}
 .crfin-ttl{margin:0; font-size:clamp(18px,3.4vmin,34px); letter-spacing:.28em; color:#c9d2e2}
 .crfin-line{margin:.9em 0 0; color:#8b94a8; letter-spacing:.18em; text-transform:uppercase;
   font-size:clamp(9px,1.4vmin,13px)}

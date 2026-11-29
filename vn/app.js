@@ -1422,6 +1422,15 @@
       crList.appendChild(blk);
     });
     const fin = crEl("div", "crfin");
+    if (D.qr) {                                  // QR на репозиторий — только если файл есть
+      const qb = crEl("div", "crqr");
+      const qimg = crEl("img");
+      qimg.src = D.qr;
+      qimg.alt = "QR: " + (D.qrUrl || "");
+      qb.appendChild(qimg);
+      qb.appendChild(crEl("p", "crqr-note", D.qrNote || ""));
+      crList.appendChild(qb);
+    }
     fin.appendChild(crEl("p", "crfin-ttl", D.title || "ЗАРЯНКА"));
     fin.appendChild(crEl("p", "crfin-line", "Ждите следующих серий"));
     crList.appendChild(fin);

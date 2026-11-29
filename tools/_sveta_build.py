@@ -16,6 +16,7 @@ import json
 import hashlib
 import os
 import re
+import subprocess
 import sys
 
 from PIL import Image
@@ -56,6 +57,18 @@ CREDITS = [
 ]
 
 
+def repo_url():
+    """Ссылка на репо — из git remote, не по памяти."""
+    try:
+        out = subprocess.run(['git', '-C', ROOT, 'remote', 'get-url', 'origin'],
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        return ''
+    if out.startswith('git@github.com:'):
+        out = 'https://github.com/' + out[len('git@github.com:'):]
+    return out[:-4] if out.endswith('.git') else out
+
+
 def parse_script(path):
     nodes = []
     cur = None
@@ -69,7 +82,6 @@ def parse_script(path):
         if cur is not None and text:
             cur['pages'].append({'tx': text, 'bg': state['bg']})
         buf = []
-        state['bg'] = None
 
     with open(path, encoding='utf-8') as fh:
         for raw in fh:
@@ -83,6 +95,7 @@ def parse_script(path):
                         sys.exit('битая строка узла: %r' % line)
                     cur = {'id': parts[0], 'label': parts[1], 'bg': parts[2], 'pages': []}
                     nodes.append(cur)
+                    state['bg'] = None      # @bg живёт до следующего @bg, но не через узел
                 elif body.startswith('music:'):
                     parts = [p.strip() for p in body[len('music:'):].split('|')]
                     if len(parts) != 2:
@@ -258,6 +271,9 @@ def main():
         'chars': {},
         'chapters': chapters,
         'nodes': out_nodes,
+        'qr': 'img/qr_repo.png' if os.path.exists(os.path.join(IMG, 'qr_repo.png')) else '',
+        'qrUrl': repo_url(),
+        'qrNote': 'Исходники новеллы — по коду',
     }
     body = json.dumps(data, ensure_ascii=False, indent=1)
     with open(os.path.join(VN, 'content.js'), 'w', encoding='utf-8') as fh:
