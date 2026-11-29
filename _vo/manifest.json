@@ -1,92 +1,92 @@
 {
  "utro_00_0": {
-  "sha": "c1536d7199e189a4",
+  "sha": "ce2c88291a46a840",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "utro_00_0_0.wav",
   "text": "Восемь утра. Будильник на подушке трещит так, будто ему за это платят.",
-  "dur": 5.8,
+  "dur": 6.01,
   "price": 0.4
  },
  "utro_01_0": {
-  "sha": "578497892e2e49a4",
+  "sha": "48cceec49b3f3567",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "utro_01_0_0.wav",
   "text": "Света нашарила его рукой, не открывая глаз, и нажала кнопку. Тишина стала почти вкусной.",
-  "dur": 7.3,
+  "dur": 7.67,
   "price": 0.5
  },
  "utro_02_0": {
-  "sha": "ce2d4cb3bc852da6",
+  "sha": "cc2c34baa7a3342c",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "utro_02_0_0.wav",
   "text": "За окном — серое октябрьское утро и панельные девятиэтажки, мокрые после ночного дождя. Тополь под окном стоял уже почти голый.",
-  "dur": 10.19,
+  "dur": 11.43,
   "price": 0.72
  },
  "utro_03_0": {
-  "sha": "17044e0e185bf77d",
+  "sha": "553a40ba07166e7b",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "utro_03_0_0.wav",
   "text": "Ковёр на стене, сервант с хрусталём, телевизор «Рубин», который включается только с третьего щелчка.",
-  "dur": 7.71,
+  "dur": 8.82,
   "price": 0.57
  },
  "utro_04_0": {
-  "sha": "3faf0b148a71f850",
+  "sha": "4c7d5de59bdf6761",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "utro_04_0_0.wav",
   "text": "Квартира как квартира: панельная девятиэтажка, двор как двор, тополь под окном. А университет — не районный. Исторический факультет, куда из такого двора просто так не попадают.",
-  "dur": 13.36,
+  "dur": 14.42,
   "price": 1.01
  },
  "utro_05_0": {
-  "sha": "7e44114b5bc2c042",
+  "sha": "21081082b9ce7f80",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "utro_05_0_0.wav",
   "text": "Мама работала в министерстве — в управлении железных дорог, — и один её звонок решал больше, чем у других родителей деньги. Света об этом старалась не думать.",
-  "dur": 12.66,
+  "dur": 11.57,
   "price": 0.9
  },
  "utro_06_0": {
-  "sha": "2374d5ac360f800f",
+  "sha": "889b4bad38b57c9a",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "utro_06_0_0.wav",
   "text": "Восемнадцать лет, первый курс, второй месяц самостоятельной жизни. Ну, почти самостоятельной.",
-  "dur": 7.94,
+  "dur": 9.01,
   "price": 0.53
  },
  "utro_07_0": {
-  "sha": "2db03d5d4cbd20cb",
+  "sha": "163a9e5825d29c77",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "utro_07_0_0.wav",
   "text": "Света села на разложенном диване и потянулась. Вторник. Значит, сегодня — история, а вечером…",
-  "dur": 8.34,
+  "dur": 9.8,
   "price": 0.53
  },
  "utro_08_0": {
-  "sha": "0a14102b53a440af",
+  "sha": "40bafabbe124d3f1",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "utro_08_0_0.wav",
   "text": "Она не стала додумывать. Просто встала.",
-  "dur": 3.15,
+  "dur": 3.36,
   "price": 0.23
  },
  "kuhnya_00_0": {
-  "sha": "eb39871b50cce8ee",
+  "sha": "1e339259ed6e86f4",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kuhnya_00_0_0.wav",
   "text": "На кухне пахло манной кашей и чуть подгоревшим молоком. Мама уже ушла: на столе записка и придавленный ею полтинник.",
-  "dur": 10.61,
+  "dur": 10.73,
   "price": 0.66
  },
  "kuhnya_01_0": {
@@ -99,147 +99,147 @@
   "price": 0.18
  },
  "kuhnya_02_0": {
-  "sha": "c05ecc24cbe6874d",
+  "sha": "61bcfc8f8a114bf0",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kuhnya_02_0_0.wav",
   "text": "Записка была на обороте служебного бланка: мама никогда не выбрасывала хорошую бумагу.",
-  "dur": 6.68,
+  "dur": 6.6,
   "price": 0.49
  },
  "kuhnya_03_0": {
-  "sha": "492dd9e4520ebdec",
+  "sha": "b7338405e81a6c5b",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kuhnya_03_0_0.wav",
   "text": "Света села за стол, подвинула к себе тарелку и раскрыла тетрадь.",
-  "dur": 5.59,
+  "dur": 6.47,
   "price": 0.37
  },
  "kuhnya_04_0": {
-  "sha": "11e4f654c1ad9888",
+  "sha": "fcbc27e352608bf2",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kuhnya_04_0_0.wav",
   "text": "Конспект по истории. Три листа, и половина — не её почерком.",
-  "dur": 5.48,
+  "dur": 7.0,
   "price": 0.34
  },
  "kuhnya_05_0": {
-  "sha": "ab8a18dc87bb9f00",
+  "sha": "0a80aa04844727a9",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kuhnya_05_0_0.wav",
   "text": "Чай в подстаканнике обжигал пальцы. Во дворе кто-то упорно заводил «шестёрку», и она никак не хотела заводиться.",
-  "dur": 9.73,
+  "dur": 9.93,
   "price": 0.64
  },
  "kuhnya_06_0": {
-  "sha": "c79aab6c170f626c",
+  "sha": "bb69bfeda9be4e5c",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kuhnya_06_0_0.wav",
   "text": "Впереди был длинный день. Света ещё не знала, насколько.",
-  "dur": 5.4,
+  "dur": 5.78,
   "price": 0.32
  },
  "doroga_00_0": {
-  "sha": "e19e7828f796aa46",
+  "sha": "bb7d13745bcaf202",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_00_0_0.wav",
-  "text": "В девять без пяти Света вышла из подъезда. Во дворе дворник жёг листву, и дым стоял в воздухе слоями. Под ногами хлюпала слякоть, но пальто можно было не застёгивать: холодно ещё не стало.",
-  "dur": 15.43,
+  "text": "В девять без пяти Света вышла из подъезда. Во дворе дворник жёг листву, и дым стоял в воздухе слоями. Под ногами хлюпала слякоть, но куртку можно было не застёгивать: холодно ещё не стало.",
+  "dur": 14.49,
   "price": 1.07
  },
  "doroga_01_0": {
-  "sha": "56e25a7c406b358c",
+  "sha": "674d6f39f5e64f7c",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_01_0_0.wav",
   "text": "До университета — троллейбус, шесть остановок. Если повезёт, семь минут. Если нет — как получится.",
-  "dur": 8.62,
+  "dur": 8.6,
   "price": 0.56
  },
  "doroga_02_0": {
-  "sha": "f50a6ff84ff63500",
+  "sha": "80cd87a6b88fdb46",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_02_0_0.wav",
   "text": "Троллейбус пришёл полупустой. Света села на двойное сиденье у окна и поставила сумку рядом.",
-  "dur": 7.66,
+  "dur": 7.83,
   "price": 0.52
  },
  "doroga_03_0": {
-  "sha": "5406dcb121231f94",
+  "sha": "de7e0b659ec224d7",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_03_0_0.wav",
   "text": "Билет она оторвала сама и пробила в компостере — тот щёлкнул так, будто поставил печать на весь день.",
-  "dur": 8.69,
+  "dur": 9.06,
   "price": 0.58
  },
  "doroga_04_0": {
-  "sha": "9a3b3bcff778f044",
+  "sha": "48ba7b5454ff3da6",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_04_0_0.wav",
   "text": "За окном поплыли витрины, ларьки, очереди у булочной, чёрная размокшая листва под колёсами.",
-  "dur": 8.78,
+  "dur": 8.09,
   "price": 0.52
  },
  "doroga_05_0": {
-  "sha": "c79faa6e5d450790",
+  "sha": "441dbd31da8b24ce",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_05_0_0.wav",
   "text": "На третьей остановке в салон набились люди, и свободное место рядом с ней тут же заняли.",
-  "dur": 7.14,
+  "dur": 6.54,
   "price": 0.5
  },
  "doroga_06_0": {
-  "sha": "9cdc0b79ceabb831",
+  "sha": "012ef21368df6773",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_06_0_0.wav",
   "text": "Впереди был целый день. Пока что — просто ехать.",
-  "dur": 4.73,
+  "dur": 5.37,
   "price": 0.28
  },
  "lekciya_00_0": {
-  "sha": "569ec3f797b75686",
+  "sha": "107474dadae233d9",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "lekciya_00_0_0.wav",
   "text": "Аудитория на третьем этаже пахла мелом и мокрыми пальто. Окна текли, батарея под ними щёлкала через раз.",
-  "dur": 10.12,
+  "dur": 9.69,
   "price": 0.59
  },
  "lekciya_01_0": {
-  "sha": "be352b7c7fc9ad0a",
+  "sha": "0494e3538f742744",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "lekciya_01_0_0.wav",
   "text": "Преподаватель вёл указкой по карте и говорил про перестройку так, будто читал сводку с фронта.",
-  "dur": 6.78,
+  "dur": 7.27,
   "price": 0.54
  },
  "lekciya_02_0": {
-  "sha": "0d35365d1c4e711b",
+  "sha": "f93f2451d8600d4b",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "lekciya_02_0_0.wav",
   "text": "Света записывала через строчку. Половина группы дремала, вторая половина дорисовывала в тетрадях.",
-  "dur": 7.22,
+  "dur": 7.33,
   "price": 0.55
  },
  "lekciya_03_0": {
-  "sha": "9dc93ce4fc6e49bb",
+  "sha": "b535b4e3ae4c150b",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "lekciya_03_0_0.wav",
   "text": "Она поймала себя на том, что смотрит в окно уже минуты три.",
-  "dur": 4.48,
+  "dur": 3.85,
   "price": 0.34
  },
  "lekciya_04_0": {
@@ -252,12 +252,12 @@
   "price": 0.13
  },
  "lekciya_04_1": {
-  "sha": "072576a716a273b8",
+  "sha": "9162be66aaa1ef24",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "lekciya_04_1_0.wav",
   "text": "Спросил преподаватель, не оборачиваясь",
-  "dur": 2.93,
+  "dur": 2.95,
   "price": 0.22
  },
  "lekciya_05_0": {
@@ -270,21 +270,21 @@
   "price": 0.04
  },
  "lekciya_05_1": {
-  "sha": "ac6040751d3f249b",
+  "sha": "65ff1022d661b15a",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "lekciya_05_1_0.wav",
   "text": "Сказала Света, хотя не была уверена",
   "dur": 3.36,
   "price": 0.2
  },
  "koridor_00_0": {
-  "sha": "9272558233d32e5e",
+  "sha": "5679366d960eaa08",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "koridor_00_0_0.wav",
   "text": "После пары Оля поймала её за рукав у раздевалки.",
-  "dur": 3.82,
+  "dur": 4.36,
   "price": 0.28
  },
  "koridor_01_0": {
@@ -297,12 +297,12 @@
   "price": 0.12
  },
  "koridor_01_1": {
-  "sha": "bdb0ecdb013e46f7",
+  "sha": "3edc43e6d3197d09",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "koridor_01_1_0.wav",
   "text": "Спросила она, не здороваясь: у Оли всегда было так, будто они разговаривают без паузы с прошлого раза",
-  "dur": 7.88,
+  "dur": 7.66,
   "price": 0.58
  },
  "koridor_02_0": {
@@ -324,12 +324,12 @@
   "price": 0.04
  },
  "koridor_03_1": {
-  "sha": "ba235d9ffec008c5",
+  "sha": "cf374ac2e4ba0e15",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "koridor_03_1_0.wav",
   "text": "Оля прищурилась",
-  "dur": 1.45,
+  "dur": 1.75,
   "price": 0.09
  },
  "koridor_03_2": {
@@ -342,12 +342,12 @@
   "price": 0.16
  },
  "koridor_04_0": {
-  "sha": "f2d7b2125700b3d8",
+  "sha": "ba634d4b3d6d610d",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "koridor_04_0_0.wav",
-  "text": "Света пожала плечами и стала застёгивать пальто.",
-  "dur": 3.52,
+  "text": "Света пожала плечами и стала застёгивать куртку.",
+  "dur": 4.63,
   "price": 0.28
  },
  "koridor_05_0": {
@@ -360,12 +360,12 @@
   "price": 0.06
  },
  "koridor_05_1": {
-  "sha": "39d956599efb6d2c",
+  "sha": "206f87ade3e18a7b",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "koridor_05_1_0.wav",
   "text": "Сказала Оля без обиды",
-  "dur": 2.4,
+  "dur": 2.48,
   "price": 0.12
  },
  "koridor_05_2": {
@@ -378,93 +378,93 @@
   "price": 0.15
  },
  "vecher_00_0": {
-  "sha": "c1319c118544314b",
+  "sha": "e065c6d4169abb9a",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "vecher_00_0_0.wav",
   "text": "Последняя пара кончилась в три. В половине четвёртого Света вышла из корпуса: небо висело низко, деревья стояли голые, под ногами хлюпала слякоть. Холодно ещё не было.",
-  "dur": 13.43,
+  "dur": 14.15,
   "price": 0.95
  },
  "vecher_01_0": {
-  "sha": "7c5ba1ea538561de",
+  "sha": "c15c689bfe8e74df",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "vecher_01_0_0.wav",
   "text": "До клуба — троллейбус и двор наперерез. В руках пакет с туфлями, поверх сапог.",
-  "dur": 6.25,
+  "dur": 6.65,
   "price": 0.45
  },
  "vecher_02_0": {
-  "sha": "5785b0652039c5af",
+  "sha": "843a36b57d6a6083",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "vecher_02_0_0.wav",
   "text": "Троллейбус всё не шёл. В лужах дрожали витрины, у ларька двое считали мелочь на бутылку.",
-  "dur": 7.39,
+  "dur": 7.87,
   "price": 0.5
  },
  "vecher_03_0": {
-  "sha": "3ed5c040511f01bd",
+  "sha": "cafc7ef58eadd44d",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "vecher_03_0_0.wav",
   "text": "Она переложила пакет в другую руку и посмотрела на часы. Без четверти четыре — времени хватало ровно на то, чтобы переодеться и выйти в зал.",
-  "dur": 11.05,
+  "dur": 10.48,
   "price": 0.8
  },
  "vecher_04_0": {
-  "sha": "2e97b351809ee202",
+  "sha": "e80f3ed14aa3b0ab",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "vecher_04_0_0.wav",
   "text": "На той стороне улицы горела вывеска, и Света, не глядя, знала, какая именно.",
-  "dur": 6.88,
+  "dur": 6.83,
   "price": 0.43
  },
  "vecher_05_0": {
-  "sha": "b8ddcc6bf0b76b33",
+  "sha": "83c82365af4ff934",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "vecher_05_0_0.wav",
   "text": "Пора было переходить.",
-  "dur": 1.84,
+  "dur": 2.05,
   "price": 0.12
  },
  "klub_00_0": {
-  "sha": "4abc026536960ea7",
+  "sha": "c42ee7e06282d913",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_00_0_0.wav",
   "text": "Вывеска над дверью горела розовым и мигала на ветру. У входа — охранник в куртке и двое куривших на ступеньках.",
-  "dur": 8.5,
+  "dur": 10.1,
   "price": 0.63
  },
  "klub_01_0": {
-  "sha": "9b68f6958251ba80",
+  "sha": "ecad99290e790b3c",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_01_0_0.wav",
   "text": "В подсобке пахло пудрой и чужими духами. Юбка, короткая блузка, фартук на завязках — форма висела на плечиках, как чужая жизнь.",
-  "dur": 10.53,
+  "dur": 12.89,
   "price": 0.72
  },
  "klub_02_0": {
-  "sha": "be88cfb0ace9a8b8",
+  "sha": "8ceecde08bfca49e",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_02_0_0.wav",
   "text": "@bg f06_club_hall Смена начиналась в четыре. К пяти зал был полон, и Света уже не считала столики.",
-  "dur": 6.98,
+  "dur": 7.59,
   "price": 0.56
  },
  "klub_03_0": {
-  "sha": "6932dfc5cf391495",
+  "sha": "9d8f2ff7645de422",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_03_0_0.wav",
   "text": "@bg f06_club_table За третьим у окна сидел мужчина в пиджаке. Он не пил, не смотрел на сцену и не махал рукой — просто ждал, когда она подойдёт.",
-  "dur": 11.73,
+  "dur": 11.21,
   "price": 0.82
  },
  "klub_04_0": {
@@ -477,12 +477,12 @@
   "price": 0.07
  },
  "klub_04_1": {
-  "sha": "651d294e4eeb0880",
+  "sha": "4886dbd584f5bcb4",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_04_1_0.wav",
   "text": "Сказал он",
-  "dur": 1.01,
+  "dur": 1.31,
   "price": 0.06
  },
  "klub_05_0": {
@@ -495,12 +495,12 @@
   "price": 0.08
  },
  "klub_05_1": {
-  "sha": "7312a7aef058bcd5",
+  "sha": "69fa08429dc61fe3",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_05_1_0.wav",
   "text": "Сказала Света",
-  "dur": 1.47,
+  "dur": 1.44,
   "price": 0.08
  },
  "klub_06_0": {
@@ -513,21 +513,21 @@
   "price": 0.08
  },
  "klub_06_1": {
-  "sha": "2bd3a4fdaf15c397",
+  "sha": "f2dda34f9ee95679",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_06_1_0.wav",
   "text": "Он улыбнулся так, будто это была шутка, понятная только ему",
-  "dur": 5.24,
+  "dur": 5.04,
   "price": 0.34
  },
  "klub_07_0": {
-  "sha": "099cd959270266cc",
+  "sha": "a9dd3be441d108b7",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_07_0_0.wav",
   "text": "В шесть он встал и надел пиджак. На столе остались конверт и остывший коньяк, к которому он так и не притронулся.",
-  "dur": 8.22,
+  "dur": 9.66,
   "price": 0.64
  },
  "klub_08_0": {
@@ -540,12 +540,12 @@
   "price": 0.05
  },
  "klub_08_1": {
-  "sha": "651d294e4eeb0880",
+  "sha": "4886dbd584f5bcb4",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_08_1_0.wav",
   "text": "Сказал он",
-  "dur": 1.01,
+  "dur": 1.31,
   "price": 0.06
  },
  "klub_08_2": {
@@ -558,21 +558,21 @@
   "price": 0.12
  },
  "klub_08_3": {
-  "sha": "63854d29109cb62b",
+  "sha": "acf3b7d3b10473e7",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_08_3_0.wav",
-  "text": "Света сунула конверт во внутренний карман пальто",
-  "dur": 3.4,
+  "text": "Света сунула конверт во внутренний карман куртки",
+  "dur": 3.92,
   "price": 0.28
  },
  "klub_09_0": {
-  "sha": "e3b5adaf6f81a025",
+  "sha": "8acfe8604c47ab9f",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_09_0_0.wav",
   "text": "@bg f06_club_hall Смена кончалась в девять, но за столик у окна заплатили и за неё — бармен знал это раньше, чем она сама. Он только кивнул.",
-  "dur": 10.27,
+  "dur": 9.87,
   "price": 0.8
  },
  "klub_10_0": {
@@ -585,12 +585,12 @@
   "price": 0.06
  },
  "klub_10_1": {
-  "sha": "7312a7aef058bcd5",
+  "sha": "69fa08429dc61fe3",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_10_1_0.wav",
   "text": "Сказала Света",
-  "dur": 1.47,
+  "dur": 1.44,
   "price": 0.08
  },
  "klub_10_2": {
@@ -603,21 +603,21 @@
   "price": 0.1
  },
  "klub_12_0": {
-  "sha": "8c53dea4e57ee3d1",
+  "sha": "87e8bf1ba61d8bea",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_12_0_0.wav",
   "text": "@bg f06_club_door Под розовой вывеской стоял чёрный «мерс» — длинный, с блестящей решёткой, каких в её дворе не было ни у кого.",
-  "dur": 9.17,
+  "dur": 9.26,
   "price": 0.72
  },
  "mashina_00_0": {
-  "sha": "507204f4488e76fe",
+  "sha": "cf98043eaaf3ebfd",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "mashina_00_0_0.wav",
   "text": "В салоне пахло кожей и чужими духами. Дворники смахивали воду, фары выхватывали мокрый асфальт, витрины плыли назад.",
-  "dur": 10.4,
+  "dur": 11.85,
   "price": 0.66
  },
  "mashina_01_0": {
@@ -630,21 +630,21 @@
   "price": 0.04
  },
  "mashina_01_1": {
-  "sha": "c4d806f4acf2b4b6",
+  "sha": "1e911b6294180b41",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "mashina_01_1_0.wav",
   "text": "Спросил он, не оборачиваясь",
-  "dur": 2.41,
+  "dur": 2.42,
   "price": 0.16
  },
  "mashina_02_0": {
-  "sha": "add072f9707ac95e",
+  "sha": "96036a85081aaf90",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "mashina_02_0_0.wav",
   "text": "Света посмотрела на часы на панели — двадцать минут седьмого, — потом на конверт в кармане.",
-  "dur": 6.07,
+  "dur": 7.81,
   "price": 0.52
  },
  "mashina_03_0": {
@@ -657,111 +657,111 @@
   "price": 0.05
  },
  "mashina_03_1": {
-  "sha": "339d2d24916150b4",
+  "sha": "081070b5952642c2",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "mashina_03_1_0.wav",
   "text": "Сказала она",
-  "dur": 1.05,
+  "dur": 1.18,
   "price": 0.07
  },
  "mashina_05_0": {
-  "sha": "d164f04067f6d213",
+  "sha": "a080043b385734c5",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "mashina_05_0_0.wav",
   "text": "Он свернул налево, во двор, где не было ни одного фонаря.",
-  "dur": 4.4,
+  "dur": 4.89,
   "price": 0.33
  },
  "kvartira_00_0": {
-  "sha": "caa0b158767cbb1b",
+  "sha": "7505d51a09edde80",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kvartira_00_0_0.wav",
   "text": "В квартире было тихо и слишком тепло. В прихожей горела одна лампа, на спинке стула висел его галстук.",
-  "dur": 8.99,
+  "dur": 10.76,
   "price": 0.58
  },
  "kvartira_02_0": {
-  "sha": "54b43c39bc9870b6",
+  "sha": "3a8955a9b9dd4513",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kvartira_02_0_0.wav",
   "text": "Дверь в комнату была закрыта.",
-  "dur": 2.25,
+  "dur": 2.56,
   "price": 0.17
  },
  "kvartira_03_0": {
-  "sha": "6364b2a1c77af027",
+  "sha": "ea63531fbbd267c0",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kvartira_03_0_0.wav",
   "text": "Дверь закрылась за ними в половине седьмого. Щёлкнул замок — тихо, будто из вежливости.",
-  "dur": 7.2,
+  "dur": 7.33,
   "price": 0.5
  },
  "kvartira_04_0": {
-  "sha": "e7c90ca943eb818b",
+  "sha": "d0e0aa58200d991a",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kvartira_04_0_0.wav",
   "text": "@bg f06_flat_dark В прихожей стало темно. Из-под закрытой двери шла полоса света — узкая, ровная, как под линейку. Конверт лежал на тумбочке нетронутый.",
-  "dur": 12.1,
+  "dur": 13.38,
   "price": 0.86
  },
  "kvartira_05_0": {
-  "sha": "426e7ffbebee03ee",
+  "sha": "5353ba5230abafa4",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kvartira_05_0_0.wav",
   "text": "На кухне тикали часы. Без четверти семь.",
-  "dur": 4.13,
+  "dur": 3.96,
   "price": 0.23
  },
  "kvartira_06_0": {
-  "sha": "9288831b0ea136b1",
+  "sha": "f26c9ef01e655d97",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kvartira_06_0_0.wav",
   "text": "@bg f06_flat_bed Кровать была смята, покрывало сбито на сторону, одна её туфля осталась стоять посреди комнаты — носками к двери.",
-  "dur": 8.78,
+  "dur": 9.5,
   "price": 0.73
  },
  "kvartira_07_0": {
-  "sha": "7b17273539b6566d",
+  "sha": "75c85f63f5833b06",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kvartira_07_0_0.wav",
   "text": "Больше в этой истории ничего не показывают.",
-  "dur": 2.95,
+  "dur": 3.52,
   "price": 0.25
  },
  "kvartira_08_0": {
-  "sha": "1960a2345375d7dc",
+  "sha": "815de5c8376989e0",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kvartira_08_0_0.wav",
   "text": "@bg f06_flat_door Без десяти восемь. Без пяти. Света вышла в прихожую и забрала конверт — он лежал там же, где она его оставила, только чуть сдвинулся. Галстука на стуле уже не было.",
-  "dur": 14.61,
+  "dur": 12.8,
   "price": 1.03
  },
  "doroga_dom_00_0": {
-  "sha": "4aaed87df6ece4e1",
+  "sha": "2db91596b3b781ae",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_dom_00_0_0.wav",
   "text": "В восемь они выехали со двора и встали на первом же светофоре.",
-  "dur": 4.86,
+  "dur": 5.19,
   "price": 0.36
  },
  "doroga_dom_01_0": {
-  "sha": "d5b1018b42cff320",
+  "sha": "e4ee1014efbe8ab8",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_dom_01_0_0.wav",
   "text": "Москва стояла. Красные стоп-сигналы тянулись до самой площади, дворники работали в такт, по радио пели что-то английское.",
-  "dur": 9.6,
+  "dur": 9.74,
   "price": 0.69
  },
  "doroga_dom_02_0": {
@@ -774,57 +774,57 @@
   "price": 0.1
  },
  "doroga_dom_02_1": {
-  "sha": "8f7737400cfea367",
+  "sha": "138cebed6ba75f75",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_dom_02_1_0.wav",
   "text": "Сказал он и выключил радио",
-  "dur": 2.73,
+  "dur": 3.13,
   "price": 0.15
  },
  "doroga_dom_03_0": {
-  "sha": "a1e450188b7de04c",
+  "sha": "8f5f2756e30dd20c",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_dom_03_0_0.wav",
-  "text": "Света смотрела на часы на панели: без двадцати девять, потом без десяти. Конверт лежал в кармане пальто и мешал сидеть.",
-  "dur": 11.72,
+  "text": "Света смотрела на часы на панели: без двадцати девять, потом без десяти. Конверт лежал в кармане куртки и мешал сидеть.",
+  "dur": 10.51,
   "price": 0.68
  },
  "doroga_dom_04_0": {
-  "sha": "6a2ff3b20e8da0a1",
+  "sha": "7f2217dd9f86352d",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "doroga_dom_04_0_0.wav",
   "text": "Без пяти девять машина остановилась у её подъезда. Он не вышел — только смотрел, как она идёт по мокрому тротуару.",
-  "dur": 9.12,
+  "dur": 9.02,
   "price": 0.65
  },
  "dom_00_0": {
-  "sha": "75f68a238706bd84",
+  "sha": "2f94452a4a8dc5ce",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "dom_00_0_0.wav",
   "text": "Ровно в девять Света открыла дверь своим ключом — тихо, как научилась за два месяца. За окном фыркнул мотор и уехал.",
-  "dur": 10.7,
+  "dur": 10.11,
   "price": 0.66
  },
  "dom_01_0": {
-  "sha": "35e59155b5694569",
+  "sha": "d04c2daa69f17b98",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "dom_01_0_0.wav",
   "text": "Мама не спала. На кухне горел свет, и на столе стояли два стакана в подстаканниках.",
-  "dur": 7.09,
+  "dur": 7.79,
   "price": 0.47
  },
  "dom_02_0": {
-  "sha": "839422a7f8ed2b89",
+  "sha": "9f45d9b45e239f7f",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "dom_02_0_0.wav",
   "text": "Она была в халате, но газета у неё была не районная, а «Известия», и читала она её с тем же лицом, с каким подписывала бумаги на службе.",
-  "dur": 11.76,
+  "dur": 11.75,
   "price": 0.77
  },
  "dom_03_0": {
@@ -846,75 +846,75 @@
   "price": 0.04
  },
  "dom_04_0": {
-  "sha": "e304f0852258324e",
+  "sha": "5afe8de0dadf012f",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "dom_04_0_0.wav",
-  "text": "Света повесила пальто на крючок. Пальто пахло не только дымом. Конверт остался во внутреннем кармане — при маме она его не достала.",
-  "dur": 10.0,
+  "text": "Света повесила куртку на крючок. Куртка пахла не только дымом. Конверт остался во внутреннем кармане — при маме она его не достала.",
+  "dur": 11.35,
   "price": 0.75
  },
  "dom_05_0": {
-  "sha": "80b00e33578245dd",
+  "sha": "b3ea4636bd715faf",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "dom_05_0_0.wav",
   "text": "В ванной шумела вода. В комнате ждал учебник истории, открытый на той же странице, что утром.",
-  "dur": 7.82,
+  "dur": 7.27,
   "price": 0.53
  },
  "dom_06_0": {
-  "sha": "89973d64a8d88ca1",
+  "sha": "dadecde6d5980269",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "dom_06_0_0.wav",
   "text": "В десять она легла. За стеной мама выключила телевизор, и стало слышно, как во дворе кто-то упорно заводит «шестёрку».",
-  "dur": 9.19,
+  "dur": 9.67,
   "price": 0.67
  },
  "klub_11_0": {
-  "sha": "e177ff840c7cde5c",
+  "sha": "ffba507884a601e7",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_11_0_0.wav",
   "text": "Пальто накинула прямо поверх формы, фартук остался на гвозде в подсобке.",
-  "dur": 5.63,
+  "dur": 4.9,
   "price": 0.41
  },
  "klub_13_0": {
-  "sha": "77148f5c2b47bf16",
+  "sha": "e7d0a61eb79b1061",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "klub_13_0_0.wav",
-  "text": "Он открыл ей заднюю дверь и не сказал ни слова.",
-  "dur": 3.77,
+  "text": "Он открыл ей правую дверь и не сказал ни слова.",
+  "dur": 3.63,
   "price": 0.27
  },
  "mashina_04_0": {
-  "sha": "47a3c2c179b9a516",
+  "sha": "c1de0493a0522437",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "mashina_04_0_0.wav",
   "text": "Он накрыл её руку своей и не убрал до самого двора. Она не отняла.",
-  "dur": 5.85,
+  "dur": 7.04,
   "price": 0.38
  },
  "kvartira_01_0": {
-  "sha": "29e6757e7f0abd87",
+  "sha": "9ba5190e5f99584a",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "kvartira_01_0_0.wav",
-  "text": "Света положила конверт на тумбочку, чтобы не смять в пальто, и повесила пальто на свободный крючок — аккуратно, как дома. Сапоги поставила ровно, рядом.",
-  "dur": 12.72,
+  "text": "Света положила конверт на тумбочку, чтобы не смять в куртке, и повесила куртку на свободный крючок — аккуратно, как дома. Сапоги поставила ровно, рядом.",
+  "dur": 10.8,
   "price": 0.86
  },
  "dom_03_1": {
-  "sha": "5a7293421a0515a0",
+  "sha": "eb7b367b3392ef3a",
   "role": "narr",
-  "voice": "Aoede",
+  "voice": "Iapetus",
   "file": "dom_03_1_0.wav",
   "text": "Сказала мама, не поднимая глаз от газеты",
-  "dur": 3.41,
+  "dur": 3.44,
   "price": 0.23
  }
 }
