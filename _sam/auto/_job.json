@@ -1,0 +1,6 @@
+{
+ "ckpt": "/home/nanobot/models/sams/sam_vit_h_4b8939.pth",
+ "image": "/home/nanobot/bench/samauto/in/frame.png",
+ "outdir": "/home/nanobot/bench/samauto/out",
+ "points_per_side": 32
+}

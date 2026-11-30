@@ -1,0 +1,52 @@
+{
+ "ckpt": "/home/nanobot/models/sams/sam_vit_h_4b8939.pth",
+ "image": "/home/nanobot/bench/sam/in/frame.png",
+ "outdir": "/home/nanobot/bench/sam/out",
+ "panels": [
+  {
+   "name": "CAB",
+   "pos": [],
+   "box": [
+    700,
+    370,
+    900,
+    490
+   ]
+  },
+  {
+   "name": "CAB2",
+   "pos": [
+    [
+     800,
+     440
+    ]
+   ],
+   "box": [
+    700,
+    370,
+    900,
+    490
+   ]
+  },
+  {
+   "name": "W84",
+   "pos": [],
+   "box": [
+    1124,
+    364,
+    1156,
+    549
+   ]
+  },
+  {
+   "name": "W85",
+   "pos": [],
+   "box": [
+    1168,
+    368,
+    1192,
+    522
+   ]
+  }
+ ]
+}

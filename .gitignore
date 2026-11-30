@@ -19,3 +19,18 @@ _vo/probe_cast/
 _vo/.gen.lock
 # временные файлы сборки
 *.tmp
+# окна троллейбуса (2026-11-30): тейки, композиты и кропы проверок — рабочие
+# объёмы (~750 МБ), регенерируются tools/_rig_*.py и _cab2_*.py;
+# _frames/_plates (пластины улицы) — вход композита, он едет в git
+/_plates/
+/_frames/_panes/
+_frames/_crop_*.png
+# зум-кропы масок (20 МБ) и служебные картинки SAM — пересоздаются скриптами;
+# сами маски (_sam/out/*.png + cont.json) в git едут
+_sam/fix/
+_sam/grid_*.png
+_sam/map_*.png
+_sam/wins_*.png
+_sam/preview_*.png
+_sam/out/overlay.png
+_sam/out/overlay.png
