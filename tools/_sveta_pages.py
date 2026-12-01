@@ -4,7 +4,10 @@
     python3 tools/_sveta_pages.py            # один замер
     python3 tools/_sveta_pages.py --wait 480 # ждать, пока Pages догонит (до 8 мин)
 
-Сравнивает по байтам `vn/content.js` и наличие кадров-фонов на демо.
+Сравнивает по md5 `vn/content.js`, `vn/index.html`, `vn/app.js` и **все кадры**
+(фон узла и кадр страницы `@bg`). Раньше картинки сверялись только по размеру и «ok»
+означало лишь HTTP 200 — старый кадр на Pages проходил как совпавший (история: 205 712 Б
+против локальных 214 030 Б 2026-12-01).
 Pages после пуша отстаёт на 1–8 минут: это нормально, а не провал пуша.
 """
 import hashlib
@@ -43,17 +46,26 @@ def probe():
             out.append((rel, 'HTTP %d' % e.code, None, None))
             continue
         out.append((rel, 'ok', hashlib.md5(b).hexdigest(), local_md5(rel)))
-    # кадры-фоны из content.js
+    # кадры: фон узла и кадр страницы (@bg) — сверяем по md5, а не по размеру
     import json
     raw = open(os.path.join(ROOT, 'vn', 'content.js'), encoding='utf-8').read()
     data = json.loads(raw.split('window.VN = ', 1)[1].rsplit(';', 1)[0])
+    rels = []
     for nd in data['nodes']:
-        rel = 'vn/' + nd['bg']
+        cand = ['vn/' + nd['bg']]
+        for pg in nd.get('pages', []):
+            if pg.get('bg'):
+                cand.append('vn/' + pg['bg'])
+        for rel in cand:
+            if rel not in rels:
+                rels.append(rel)
+    for rel in rels:
         try:
             b = fetch(BASE + rel)
-            out.append((rel, 'ok %d Б' % len(b), None, None))
         except urllib.error.HTTPError as e:
             out.append((rel, 'HTTP %d' % e.code, None, None))
+            continue
+        out.append((rel, 'ok %d Б' % len(b), hashlib.md5(b).hexdigest(), local_md5(rel)))
     return out
 
 
