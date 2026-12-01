@@ -8,9 +8,13 @@
 открывает vn/index.html?node=<НОМЕР>&page=<стр>&instant=1&auto=0 и снимает кадр
 в _shots/<узел>_<стр>.png. Порт свободный, поднимается на время снимка.
 
-ВАЖНО (2026-12-01): движок ждёт в ?node= ЧИСЛО (индекс в VN.nodes), а не имя
-узла — со сменой формата снимки молча выходили чёрными. Имя -> номер считается
-по vn/content.js.
+ВНИМАНИЕ (2026-12-01):
+1) движок ждёт в ?node= ЧИСЛО (индекс в VN.nodes), а не имя узла — со сменой формата
+   снимки молча выходили чёрными. Имя -> номер считается по vn/content.js.
+2) окно и вьюпорт не одно и то же: Browser(1600, 900) даёт контент 1600x757, и сцена 16:9
+   встаёт с чёрными полями по 127 px по бокам. Для честного 16:9 зови 1600 1043.
+3) флаг --bright=N в конце вставляет .bg{filter:brightness(N)} только для снимка —
+   так показываются варианты яркости, пока в сборку ничего не запечено.
 """
 import functools
 import http.server
@@ -20,6 +24,7 @@ import re
 import socketserver
 import sys
 import threading
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                       # novella/sveta
@@ -77,11 +82,23 @@ def main():
         url = ('http://127.0.0.1:%d/vn/index.html?node=%d&page=%s&instant=1&auto=0'
                '&text=1&voice=0&music=0' % (port, node_index(node), page))
     b = Browser(W, H)
+    bright = 1.0
+    for a in sys.argv[4:]:
+        if a.startswith('--bright='):
+            bright = float(a.split('=', 1)[1])
     try:
         b.navigate(url, wait=1.2)
         if node not in ('title', 'toc'):
             b.wait_js('window.VN && document.querySelector("#text").textContent.length > 0',
                       timeout=20)
+        if bright != 1.0:
+            # пробный подъём яркости кадра БЕЗ правки сборки: только для снимка
+            b.js('(() => { const s = document.createElement("style");'
+                 ' s.textContent = ".bg{filter:brightness(%s)}";'
+                 ' document.head.appendChild(s); return 1; })()' % bright)
+            b.wait_js('getComputedStyle(document.querySelector(".bg.on")).filter !== "none"',
+                      timeout=10)
+            time.sleep(0.35)
         b.shot(out)
         info = b.js('JSON.stringify({t:document.querySelector("#text").textContent,'
                     'ch:document.querySelector("#chapter").textContent,'
