@@ -5,12 +5,18 @@
 
 Пример: python3 tools/_sveta_shot.py utro 0
 Поднимает http-сервер над novella/sveta (file:// движок не переваривает),
-открывает vn/index.html?node=<узел>&page=<стр>&instant=1&auto=0 и снимает кадр
+открывает vn/index.html?node=<НОМЕР>&page=<стр>&instant=1&auto=0 и снимает кадр
 в _shots/<узел>_<стр>.png. Порт свободный, поднимается на время снимка.
+
+ВАЖНО (2026-12-01): движок ждёт в ?node= ЧИСЛО (индекс в VN.nodes), а не имя
+узла — со сменой формата снимки молча выходили чёрными. Имя -> номер считается
+по vn/content.js.
 """
 import functools
 import http.server
+import json
 import os
+import re
 import socketserver
 import sys
 import threading
@@ -41,6 +47,17 @@ def serve():
     return srv, srv.server_address[1]
 
 
+def node_index(name):
+    """Имя узла ('doroga') -> его номер в VN.nodes (движок берёт только число)."""
+    src = open(os.path.join(ROOT, 'vn', 'content.js'), encoding='utf-8').read()
+    m = re.search(r'window\.VN\s*=\s*', src)
+    data = json.loads(src[m.end():].rstrip().rstrip(';'))
+    for i, nd in enumerate(data['nodes']):
+        if nd.get('id') == name:
+            return i
+    raise SystemExit('в content.js нет узла %r' % name)
+
+
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -57,8 +74,8 @@ def main():
     elif node == 'toc':
         url = ('http://127.0.0.1:%d/vn/index.html?toc=1&instant=1' % port)
     else:
-        url = ('http://127.0.0.1:%d/vn/index.html?node=%s&page=%s&instant=1&auto=0'
-               '&text=1&voice=0&music=0' % (port, node, page))
+        url = ('http://127.0.0.1:%d/vn/index.html?node=%d&page=%s&instant=1&auto=0'
+               '&text=1&voice=0&music=0' % (port, node_index(node), page))
     b = Browser(W, H)
     try:
         b.navigate(url, wait=1.2)

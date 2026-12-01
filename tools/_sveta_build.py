@@ -177,9 +177,11 @@ def ensure_vo():
     man = json.load(open(VO_MAN, encoding='utf-8'))
     os.makedirs(VOAUD, exist_ok=True)
     out = {}
+    sigs = {}
     missing = 0
     for rec in plan['pages']:
         vo, who, ok = [], [], True
+        sig = []
         for k, seg in enumerate(rec['segs']):
             key = '%s_%02d_%d' % (rec['node'], rec['p'], k)
             m = man.get(key)
@@ -201,15 +203,20 @@ def ensure_vo():
                 break
             vo.append('audio/vo/%s.mp3' % key)
             who.append(seg['role'])
+            sig.append('%s:%s' % (key, m.get('sha', '')))
         if not ok:
             continue
         out[(rec['node'], rec['p'])] = (vo[0] if len(vo) == 1 else vo,
                                         who[0] if len(who) == 1 else who)
+        sigs[(rec['node'], rec['p'])] = ','.join(sig)
+    # voVer двигает URL аудио (?v=...): в хеш идёт sha каждого сегмента, а не
+    # только имя файла — имена при переозвучке не меняются, из-за чего браузер
+    # держал старый mp3 и «правок в озвучке не слышно» (нашёл 2026-12-01).
     ver = 0
-    if out:
+    if sigs:
         h = hashlib.md5()
-        for k in sorted(out):
-            h.update(('%s|%s' % (k, out[k][0])).encode('utf-8'))
+        for k in sorted(sigs):
+            h.update(('%s|%s' % (k, sigs[k])).encode('utf-8'))
         ver = int(h.hexdigest()[:8], 16)
     print('  озвучка %-20s страниц %d из %d%s'
           % ('', len(out), len(plan['pages']),
