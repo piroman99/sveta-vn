@@ -59,7 +59,21 @@
     return isFinite(v) && v >= 0.3 && v <= 2 ? v : 1.0;
   })();
   const AUTO_BASE = 700 * PACE, AUTO_PER_CHAR = 38 * PACE, AUTO_GAP = 800 * PACE;
-  const TYPE_MS = Math.max(6, Math.round(18 * PACE));
+
+  // ---------- скорость чтения (просьба зрителей, 2026-12-01) ----------
+  // Кнопка ×1 / ×1.5 / ×2: ускоряет ПЕЧАТЬ, АВТО-ПАУЗУ и ГОЛОС (playbackRate),
+  // не трогая музыку и титр-слой (титр идёт по voice.currentTime — сам подстроится).
+  // Запоминается в localStorage; можно задать адресом ?rate=1.5
+  const RATE_KEY = "sveta.rate.v1";
+  const RATES = [1, 1.5, 2];
+  let rate = (function () {
+    const v = parseFloat(qp.get("rate"));
+    if (isFinite(v) && v >= 1 && v <= 2) return v;
+    const s = parseFloat(localStorage.getItem(RATE_KEY));
+    return RATES.indexOf(s) >= 0 ? s : 1;
+  })();
+  function rateLabel(r) { return (r === 1 ? "1" : String(r).replace(".", ".")) + "×"; }
+  function typeMs() { return Math.max(4, Math.round(18 * PACE / rate)); }
 
   const NODES = D.nodes;
   // плоский список страниц всех сцен → единая навигация вперёд/назад
@@ -802,6 +816,7 @@
     const src = voQ.shift();
     voice.src = plAud.get(src) || src;    // предзагруженный blob — без сетевой паузы
     voice.volume = 1.0;
+    try { voice.playbackRate = rate; } catch (e) {}
     voice.play().catch(() => {});
   }
 
@@ -817,7 +832,7 @@
     tyPaused = false;
     textEl.textContent = "";
     if (INSTANT) { textEl.textContent = s; ty.i = s.length; typing = null; ovlSync(); if (cb) cb(); return; }
-    typing = setInterval(typeTick, TYPE_MS);
+    typing = setInterval(typeTick, typeMs());
   }
   function typeTick() {
     if (tyPaused || !ty) return;
@@ -1124,7 +1139,7 @@
         && isFinite(voice.duration) && voice.currentTime < voice.duration - 0.08);
       if (speaking) { scheduleAuto(); return; }
       next();
-    }, delay);
+    }, Math.round(delay / rate));
   }
 
   // ---------- навигация ----------
@@ -1343,6 +1358,21 @@
     if (autoOn && started && !paused && typingDone()) scheduleAuto();
   };
   $("t-pause").onclick = (e) => { e.stopPropagation(); togglePause(); };
+  // скорость: ×1 → ×1.5 → ×2 → ×1 (просьба зрителей 2026-12-01).
+  // Голос и печать меняются на ходу, авто-таймер пересчитывается сразу.
+  const tRate = $("t-rate");
+  function applyRate() {
+    try { voice.playbackRate = rate; } catch (e) {}
+    try { localStorage.setItem(RATE_KEY, String(rate)); } catch (e) {}
+    if (tRate) { tRate.textContent = rateLabel(rate); tRate.classList.toggle("on", rate > 1); }
+  }
+  if (tRate) tRate.onclick = (e) => {
+    e.stopPropagation();
+    rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length] || 1;
+    applyRate();
+    if (autoOn && typingDone()) scheduleAuto();
+    toast("Скорость: " + rateLabel(rate));
+  };
 
   // ---------- сворачиваемый тулбар (только портрет) ----------
   // В портрете ряд из шести кнопок наезжал на кадр, поэтому он прячется за ☰.
@@ -1700,6 +1730,7 @@
   $("tep").textContent = D.episode || "";
   $("tep").hidden = !D.episode;          // нет подзаголовка — нет и пустой строки
   $("byline").textContent = D.byline;
+  applyRate();                          // кнопка скорости: показать текущее значение
   $("e-byline").textContent = D.byline;
   // голос дочитал страницу → не ждём полный расчётный таймер
   voice.addEventListener("ended", () => {
