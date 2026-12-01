@@ -37,6 +37,11 @@ VO_MAN = os.path.join(ROOT, '_vo', 'manifest.json')
 VO_MP3 = os.path.join(ROOT, '_vo', 'mp3')
 VOAUD = os.path.join(AUD, 'vo')
 
+# Подъём яркости кадра НА СБОРКЕ (мастер в _frames не трогаем): множитель в том виде,
+# в каком он показан Ивану на снимке игры. Ключ — имя кадра из data/frames.json.
+# Решение его, 2026-12-01: вечерний салон «поехала стоя» — вариант C (+20 %).
+BRIGHT = {'f03a_tram_ride_evening': 1.20}
+
 TITLE = 'ОБЫЧНЫЙ ДЕНЬ СВЕТЫ'
 EPISODE = ''            # «Эпизод 1 · «Утро»» убрано 2026-11-29: произведение закончено,
                         # делений на эпизоды в титрах и на заставке нет
@@ -157,9 +162,14 @@ def ensure_frame(name, frames):
     dst = os.path.join(IMG, name + '.webp')
     if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
         im = Image.open(src).convert('RGB')
+        k = BRIGHT.get(name)
+        if k:
+            from PIL import ImageEnhance
+            im = ImageEnhance.Brightness(im).enhance(k)
         im.save(dst, 'WEBP', quality=90, method=5)
-        print('  кадр %-24s %dx%d -> %.0f КБ' % (name, im.width, im.height,
-                                                 os.path.getsize(dst) / 1024))
+        print('  кадр %-24s %dx%d%s -> %.0f КБ' % (name, im.width, im.height,
+                                                    ('  яркость x%.2f' % k) if k else '',
+                                                    os.path.getsize(dst) / 1024))
     return name
 
 
