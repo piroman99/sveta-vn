@@ -53,7 +53,7 @@ window.VN = {
   }
  ],
  "voVer": 1405583180,
- "avm": "media/teaser_v1.mp4",
+ "avm": "media/teaser_v2.mp4",
  "music": {
   "main": "audio/sveta_main.mp3"
  },

@@ -31,7 +31,7 @@ VN = os.path.join(ROOT, 'vn')
 IMG = os.path.join(VN, 'img')
 AUD = os.path.join(VN, 'audio')
 MEDIA = os.path.join(VN, 'media')
-TEASER = os.path.join(ROOT, 'out', 'sveta_teaser_v1.mp4')
+TEASER = os.path.join(ROOT, 'out', 'sveta_teaser_v2.mp4')
 VO_PLAN = os.path.join(ROOT, 'data', 'vo_plan.json')
 VO_MAN = os.path.join(ROOT, '_vo', 'manifest.json')
 VO_MP3 = os.path.join(ROOT, '_vo', 'mp3')
@@ -145,19 +145,19 @@ def ensure_music(key, fname):
 
 
 def ensure_teaser():
-    """out/sveta_teaser_v1.mp4 -> vn/media/teaser_v1.mp4. Возвращает путь для
+    """out/sveta_teaser_v2.mp4 -> vn/media/teaser_v2.mp4. Возвращает путь для
     content.js (D.avm) или None, если тизера ещё нет — тогда кнопки «Тизер» скрыты."""
     if not os.path.exists(TEASER):
         print('  тизер — нет файла out/%s, кнопки скрыты' % os.path.basename(TEASER))
         return None
     os.makedirs(MEDIA, exist_ok=True)
-    dst = os.path.join(MEDIA, 'teaser_v1.mp4')
+    dst = os.path.join(MEDIA, 'teaser_v2.mp4')
     if not os.path.exists(dst) or os.path.getmtime(TEASER) > os.path.getmtime(dst):
         with open(TEASER, 'rb') as fi, open(dst, 'wb') as fo:
             fo.write(fi.read())
         print('  тизер %-24s -> %.2f МБ' % (os.path.basename(TEASER),
                                            os.path.getsize(dst) / 1048576.0))
-    return 'media/teaser_v1.mp4'
+    return 'media/teaser_v2.mp4'
 
 
 def ensure_frame(name, frames):
