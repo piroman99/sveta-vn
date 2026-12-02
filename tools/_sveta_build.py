@@ -40,7 +40,10 @@ VOAUD = os.path.join(AUD, 'vo')
 # Подъём яркости кадра НА СБОРКЕ (мастер в _frames не трогаем): множитель в том виде,
 # в каком он показан Ивану на снимке игры. Ключ — имя кадра из data/frames.json.
 # Решение его, 2026-12-01: вечерний салон «поехала стоя» — вариант C (+20 %).
-BRIGHT = {'f03a_tram_ride_evening': 1.20}
+# Его правка 2026-12-02: «в первом кадре с троллейбусом сделать потемнее» — это половина
+# пятого в конце октября, уже сумерки, а мастер читался днём. Гасим до 0.82.
+BRIGHT = {'f03a_tram_ride_evening': 1.20, 'f03a_tram_street': 0.82}
+BRIGHT_STAMP = os.path.join(SRC, '.bright.json')   # кэш «какой коэффициент уже впечён»
 
 TITLE = 'ОБЫЧНЫЙ ДЕНЬ СВЕТЫ'
 EPISODE = ''            # «Эпизод 1 · «Утро»» убрано 2026-11-29: произведение закончено,
@@ -160,17 +163,39 @@ def ensure_frame(name, frames):
     if not os.path.exists(src):
         return None
     dst = os.path.join(IMG, name + '.webp')
-    if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+    k = BRIGHT.get(name, 1.0)
+    # Грабля 2026-12-02: кэш был только по mtime мастера, поэтому правка BRIGHT молча
+    # не перепекала кадр. Теперь коэффициент — часть ключа кэша (_frames/.bright.json).
+    prev = _bright_prev().get(name)
+    stale = (not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst)
+             or (prev is None and abs(k - 1.0) > 1e-6)
+             or (prev is not None and abs(prev - k) > 1e-6))
+    if stale:
         im = Image.open(src).convert('RGB')
-        k = BRIGHT.get(name)
-        if k:
+        if abs(k - 1.0) > 1e-6:
             from PIL import ImageEnhance
             im = ImageEnhance.Brightness(im).enhance(k)
         im.save(dst, 'WEBP', quality=90, method=5)
+        _bright_save(name, k)
         print('  кадр %-24s %dx%d%s -> %.0f КБ' % (name, im.width, im.height,
-                                                    ('  яркость x%.2f' % k) if k else '',
+                                                    ('  яркость x%.2f' % k) if abs(k - 1.0) > 1e-6 else '',
                                                     os.path.getsize(dst) / 1024))
     return name
+
+
+def _bright_prev():
+    try:
+        with open(BRIGHT_STAMP, encoding='utf-8') as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def _bright_save(name, k):
+    d = _bright_prev()
+    d[name] = k
+    with open(BRIGHT_STAMP, 'w', encoding='utf-8') as fh:
+        json.dump(d, fh, indent=1, sort_keys=True)
 
 
 def ensure_vo():
