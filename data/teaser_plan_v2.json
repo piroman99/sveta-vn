@@ -1,0 +1,79 @@
+{
+ "out": "novella/sveta/out/sveta_teaser_v2.mp4",
+ "seconds": 30.0,
+ "music_in": 24.0,
+ "shots": [
+  {
+   "frame": "_title_card",
+   "from": 0.0,
+   "to": 2.6,
+   "move": "hold"
+  },
+  {
+   "frame": "f01_room_morning",
+   "from": 2.6,
+   "to": 5.6,
+   "move": "in"
+  },
+  {
+   "frame": "f02_kitchen_breakfast",
+   "from": 5.6,
+   "to": 8.0,
+   "move": "crop"
+  },
+  {
+   "frame": "f03a_tram_salon_anime2",
+   "from": 8.0,
+   "to": 11.2,
+   "move": "left"
+  },
+  {
+   "frame": "f03_lecture",
+   "from": 11.2,
+   "to": 13.399999999999999,
+   "move": "in"
+  },
+  {
+   "frame": "f05_evening_stop",
+   "from": 13.399999999999999,
+   "to": 15.799999999999999,
+   "move": "crop"
+  },
+  {
+   "frame": "f06_club_hall",
+   "from": 15.799999999999999,
+   "to": 18.2,
+   "move": "right"
+  },
+  {
+   "frame": "f06_car_night",
+   "from": 18.2,
+   "to": 20.599999999999998,
+   "move": "in"
+  },
+  {
+   "frame": "f06_flat_door",
+   "from": 20.599999999999998,
+   "to": 22.599999999999998,
+   "move": "hold"
+  },
+  {
+   "frame": "f06_flat_bed",
+   "from": 22.599999999999998,
+   "to": 24.599999999999998,
+   "move": "hold"
+  },
+  {
+   "frame": "f07_home_hall",
+   "from": 24.599999999999998,
+   "to": 26.999999999999996,
+   "move": "out"
+  },
+  {
+   "frame": "_title_card",
+   "from": 26.999999999999996,
+   "to": 29.999999999999996,
+   "move": "out"
+  }
+ ]
+}
