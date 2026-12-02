@@ -51,9 +51,15 @@ def main():
             var l=document.getElementById('crlist'), v=document.getElementById('credits');
             if(!l) return 'no-list';
             var a=l.style.animation; l.style.animation='none';
-            l.style.transform = where==='bottom' ? 'translateY(' + (v.clientHeight - l.offsetHeight) + 'px)' : 'translateY(0)';
+            /* Грабля 2026-12-02: ключи crUp теперь translate(-50%,...), а снимок ставил
+               только translateY -> текст уезжал вправо и обрезался краем кадра.
+               Центровку -50% надо сохранять. */
+            var dx = 'translate(-50%,';
+            l.style.transform = where==='bottom'
+                ? dx + (v.clientHeight - l.offsetHeight) + 'px)'
+                : dx + '0)';
             return 'ok';
-        })('%s') """ % where)
+        })(__WHERE__) """.replace('__WHERE__', repr(where)))
         time.sleep(0.8)
         info = b.js("""JSON.stringify({
             qr: !!document.querySelector('.crqr img'),
