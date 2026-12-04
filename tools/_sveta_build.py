@@ -310,6 +310,7 @@ def main():
 
     data = {
         'title': TITLE,
+        'story': 'sveta',
         'episode': EPISODE,
         'byline': BYLINE,
         'credits': CREDITS,
