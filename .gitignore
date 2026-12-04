@@ -36,3 +36,13 @@ _sam/wins_*.png
 _sam/preview_*.png
 _sam/out/overlay.png
 _sam/out/overlay.png
+
+# рабочие заготовки и кропы в _frames (≈335 файлов, 184 МБ) — пересоздаются tools/_*.py,
+# в репо едут только принятые мастера <кадр>_0.png; _rejected — исключение
+_frames/_*
+!_frames/_rejected/
+# промежуточные версии принятых кадров (v2/v3) — в репо только финальный мастер
+_frames/f*_v[0-9]_0.png
+_frames/*_job.json
+# сообщение коммита (кириллица инлайн ловится гвардом)
+.commitmsg.tmp
