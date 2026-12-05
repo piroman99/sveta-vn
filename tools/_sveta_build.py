@@ -204,6 +204,14 @@ def _bright_save(name, k):
         json.dump(d, fh, indent=1, sort_keys=True)
 
 
+def _md5(path):
+    h = hashlib.md5()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def ensure_vo():
     """data/vo_plan.json + _vo/manifest.json + _vo/mp3 -> {(узел, стр): (vo, vwho)}.
 
@@ -233,9 +241,16 @@ def ensure_vo():
             dst = os.path.join(VOAUD, key + '.mp3')
             src = os.path.join(VO_MP3, os.path.splitext(m['file'])[0] + '.mp3')
             if os.path.exists(src):
-                if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+                # Сравнение по содержимому, не по mtime: mtime-проверка один раз
+                # уже пропустила подмену mp3 старой раскладкой (2026-12-05).
+                same = (os.path.exists(dst)
+                        and os.path.getsize(dst) == os.path.getsize(src)
+                        and _md5(dst) == _md5(src))
+                if not same:
                     with open(src, 'rb') as fi, open(dst, 'wb') as fo:
                         fo.write(fi.read())
+                    if os.path.exists(dst):
+                        print('  mp3 %-18s перезаписан по содержимому' % key)
             elif not os.path.exists(dst):
                 # _vo/mp3 — промежуточный каталог (в git не едет); в репо живёт
                 # готовая копия vn/audio/vo, её и считаем достаточной
@@ -244,7 +259,7 @@ def ensure_vo():
                 break
             vo.append('audio/vo/%s.mp3' % key)
             who.append(seg['role'])
-            sig.append('%s:%s' % (key, m.get('sha', '')))
+            sig.append('%s:%s:%s' % (key, m.get('sha', ''), _md5(dst)[:8]))
         if not ok:
             continue
         out[(rec['node'], rec['p'])] = (vo[0] if len(vo) == 1 else vo,
