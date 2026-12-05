@@ -322,16 +322,19 @@ window.VN = {
     },
     {
      "tx": "Света записывала через строчку. Половина группы дремала, вторая половина дорисовывала в тетрадях.",
+     "bg": "img/f03_lecture_back.webp",
      "vo": "audio/vo/lekciya_02_0.mp3",
      "vwho": "narr"
     },
     {
      "tx": "Она поймала себя на том, что смотрит в окно уже минуты три.",
+     "bg": "img/f03_lecture_back.webp",
      "vo": "audio/vo/lekciya_03_0.mp3",
      "vwho": "narr"
     },
     {
      "tx": "«Светланова, вы с нами?» — спросил преподаватель, не оборачиваясь.",
+     "bg": "img/f03_lecture_back.webp",
      "vo": [
       "audio/vo/lekciya_04_0.mp3",
       "audio/vo/lekciya_04_1.mp3"
@@ -343,6 +346,7 @@ window.VN = {
     },
     {
      "tx": "«С вами», — сказала Света, хотя не была уверена.",
+     "bg": "img/f03_lecture.webp",
      "vo": [
       "audio/vo/lekciya_05_0.mp3",
       "audio/vo/lekciya_05_1.mp3"
@@ -415,21 +419,25 @@ window.VN = {
     },
     {
      "tx": "Света пошла по коридору одна. Оля бы спросила ещё раз — она всегда спрашивала ещё раз, — и не отстала бы, пока не вытрясла всё до конца.",
+     "bg": "img/f04_corridor_alone.webp",
      "vo": "audio/vo/koridor_06_0.mp3",
      "vwho": "narr"
     },
     {
      "tx": "Но что она могла ответить? «Я работаю» звучало слишком просто для того, что она делала на самом деле.",
+     "bg": "img/f04_corridor_alone.webp",
      "vo": "audio/vo/koridor_07_0.mp3",
      "vwho": "narr"
     },
     {
      "tx": "Утро — университет, вечер — клуб. Между ними — дорога через полгорода, которую она уже знала наизусть.",
+     "bg": "img/f04_corridor_alone.webp",
      "vo": "audio/vo/koridor_08_0.mp3",
      "vwho": "narr"
     },
     {
      "tx": "Впереди были обед в столовой и ещё две пары. День надо было дожить до трёх, а там — как получится.",
+     "bg": "img/f04_corridor_alone.webp",
      "vo": "audio/vo/koridor_09_0.mp3",
      "vwho": "narr"
     }
