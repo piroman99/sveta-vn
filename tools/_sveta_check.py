@@ -146,6 +146,13 @@ def main():
             else:
                 bad('кнопка тизера скрыта при живом D.avm')
             b.js('document.querySelector("#teaser").click()')
+            b.wait_js('!!document.querySelector("#cage.on")', timeout=10)
+            # плашка 18+ перед роликом (маркировка): сначала знак, потом ▶
+            if b.js('!!document.querySelector("#cage.on")'):
+                ok('перед тизером показана плашка 18+')
+                b.js('document.querySelector("#cage .cage-go").click()')
+            else:
+                bad('плашка 18+ перед тизером не появилась')
             b.wait_js('!document.querySelector("#cinema").hidden '
                       '&& document.querySelector("#avm").duration > 0', timeout=25)
             v1 = json.loads(b.js('JSON.stringify({d:document.querySelector("#avm").duration,'
