@@ -14,11 +14,11 @@
      родительского контроля (RTA — веб-аналог нашего 18+). -->
 <meta name="rating" content="RTA-5042-1996-1400-1577-RTA">
 <meta name="age-rating" content="18+">
-<link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/logo.png?v=1041445235">
+<link rel="stylesheet" href="style.css?v=1041445235">
 <!-- стили шлюза 18+ (age.js); отдельным файлом, чтобы движок и сборник
      держали свои концы style.css -->
-<link rel="stylesheet" href="age.css">
+<link rel="stylesheet" href="age.css?v=1041445235">
 </head>
 <body>
   <div id="stage">
@@ -46,7 +46,7 @@
 
     <!-- Долгий переход в кабинет Старика (из пролога-крыльца в флешбэк):
          затемнение → лого в темноте → осветление. Узел помечается trans:"fade". -->
-    <div id="trans" aria-hidden="true"><img id="translogo" class="tlogo" src="img/trans_logo.png" alt=""></div>
+    <div id="trans" aria-hidden="true"><img id="translogo" class="tlogo" src="img/trans_logo.png?v=1041445235" alt=""></div>
 
     <!-- тулбар: авто / тумблеры текст / голос / музыка -->
     <div id="tools">
@@ -141,7 +141,10 @@
 
     <!-- Диалог -->
     <div id="hud">
-      <div id="chapter"></div>
+      <!-- Название главы + номер страницы (Иван 2026-12-11: «показ номеров страниц»).
+           Номер сквозной по всей истории — тот же, каким Иван называет правки.
+           Второй строкой, чтобы не спорить с тулбаром справа. -->
+      <div id="chapter"><span id="chlabel"></span><span id="pageno"></span></div>
       <div id="box">
         <div id="name"></div>
         <div id="text"></div>
@@ -183,9 +186,9 @@
   <div id="toast" role="status"></div>
   <audio id="music" loop preload="auto"></audio>
   <audio id="voice" preload="auto"></audio>
-  <script src="content.js"></script>
+  <script src="content.js?v=1041445235"></script>
   <!-- шлюз 18+ (маркировка ФЗ-436): до движка, чтобы заставка не успела мелькнуть -->
-  <script src="age.js"></script>
-  <script src="app.js"></script>
+  <script src="age.js?v=1041445235"></script>
+  <script src="app.js?v=1041445235"></script>
 </body>
 </html>

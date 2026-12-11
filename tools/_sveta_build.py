@@ -23,6 +23,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                      # novella/sveta
+sys.path.insert(0, os.path.dirname(ROOT))         # novella/ — общий модуль версии
+import _vn_cache as _cache                        # noqa: E402
 SCRIPT = os.path.join(ROOT, 'assets', 'script.txt')
 FRAMES = os.path.join(ROOT, 'data', 'frames.json')
 SRC = os.path.join(ROOT, '_frames')
@@ -340,11 +342,15 @@ def main():
         'qrNote': 'Исходники новеллы — по коду',
     }
     body = json.dumps(data, ensure_ascii=False, indent=1)
+    ver = _cache.build_ver(VN, data, body)
+    data['ver'] = ver
+    body = json.dumps(data, ensure_ascii=False, indent=1)
     with open(os.path.join(VN, 'content.js'), 'w', encoding='utf-8') as fh:
         fh.write('// Сгенерировано tools/_sveta_build.py — не править вручную.\n')
         fh.write('window.VN = ')
         fh.write(body)
         fh.write(';\n')
+    _cache.stamp_index(VN, ver)
     print('content.js -> %d узлов / %d страниц' % (len(out_nodes), total))
     if music_map:
         print('  музыка: %s (%s)' % (music_key, ', '.join(music_map.values())))
