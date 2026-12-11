@@ -25,6 +25,8 @@
 
   const qp = new URLSearchParams(location.search);
   const OVL_OFF = qp.get("ovl") === "0";     // ?ovl=0 — кадр без титр-слоя (для пиксельных проверок)
+  // ?pageno=0 — без номера страницы (для съёмок кадров и тизера).
+  const PAGENO_OFF = qp.get("pageno") === "0";
   const INSTANT = qp.get("instant") === "1";     // не печатать по буквам (для скриншотов)
   const SHOT = qp.has("node");
   // ?ovln=N — тест-хук: показать ровно N букв надписи; ?ovlp=P — показать срез прогресса P (0..1)
@@ -1146,8 +1148,10 @@
     showHud(true);
     hideScreens();
     chLabel.textContent = nd.label ? nd.label : D.episode;
-    // номер сквозной по SCENES: тот же, что в дампе сценария
-    pageno.textContent = (i + 1) + " / " + SCENES.length;
+    // номер страницы — БЕЗ общего числа (Иван 2026-12-11: «число страниц в главе
+    // не надо, интригу убивает»): «52», а не «52 / 91».
+    pageno.textContent = PAGENO_OFF ? "" : String(i + 1);
+    pageno.style.display = PAGENO_OFF ? "none" : "";
     if (s.n !== curNode) {
       setMusic(nd.music || musicKey);
       curNode = s.n;
