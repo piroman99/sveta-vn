@@ -860,5 +860,5 @@ window.VN = {
  "qr": "img/qr_repo.png",
  "qrUrl": "https://github.com/piroman99/sveta-vn",
  "qrNote": "Исходники новеллы — по коду",
- "ver": 1406285345
+ "ver": 2395492380
 };

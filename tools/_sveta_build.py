@@ -25,6 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                      # novella/sveta
 sys.path.insert(0, os.path.dirname(ROOT))         # novella/ — общий модуль версии
 import _vn_cache as _cache                        # noqa: E402
+import _vn_seo as _seo                            # noqa: E402
+SEO_KEY = 'obyknovennyy-den'                      # папка на sveta1996.ru
 SCRIPT = os.path.join(ROOT, 'assets', 'script.txt')
 FRAMES = os.path.join(ROOT, 'data', 'frames.json')
 SRC = os.path.join(ROOT, '_frames')
@@ -351,6 +353,7 @@ def main():
         fh.write(body)
         fh.write(';\n')
     _cache.stamp_index(VN, ver)
+    _seo.apply(VN, SEO_KEY)
     print('content.js -> %d узлов / %d страниц' % (len(out_nodes), total))
     if music_map:
         print('  музыка: %s (%s)' % (music_key, ', '.join(music_map.values())))
